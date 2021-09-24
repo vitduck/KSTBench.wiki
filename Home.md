@@ -1,1 +1,1 @@
-Welcome to the KSTBench wiki!
+[STREAM](https://github.com/vitduck/KSTBench/wiki/STREAM-Benchmark)
