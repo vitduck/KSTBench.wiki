@@ -62,6 +62,8 @@ Optional arguments:
 ``` 
 ### Result (Intel compiler)
 ```
+$ ./test_stream_omp.py 
+
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
 # Threads: 1
@@ -101,6 +103,8 @@ stream.summary()
 ```
 ### Result (Intel compiler) 
 ```
+$ ./scan_stream_omp.py 
+
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
 # Threads: 1
