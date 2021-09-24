@@ -1,4 +1,3 @@
-# STREAM 
 ## Introduction
 STREAM is a synthetic benchmark which measures memory bandwidths associated with vector kernels. The original STREAM benchmark targets CPU using OpenMP parallelization. BabelStream is another implementation of STREAM benchmark that targets heterogeneous platforms using OpenCL, CUDA and SYCL.
    
