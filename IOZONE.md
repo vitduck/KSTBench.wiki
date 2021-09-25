@@ -138,33 +138,54 @@ io.summary()
 
 ## Technical implementations
 ### Cache flush
+The following commands can be used to flush cache on client:
 ```
 sync
 echo 1 > /proc/sys/vm/drop_caches
 ```
-### IOzone options 
-Write test
+### IOzone test commands
+The following sequences are implemented in *IOZONE* class.
+* Write test
 ```
 iozone -i 0 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
 ```
-Read test 
+* Read test 
 ```
 iozone -i 1 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
 ```
-Random IO test 
+* Random IO test 
 ```
 iozone -i 2 -I -O -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
 ```
-### IOzone command-line option
-| -i  | test mode (0: write, 1: read, 2: random IO |
-|-----|--------------------------------------------|
-| -s  | file size per thread                       |
-| -r  | record size                                |
-| -+m | hostfile                                   |
-| -t  | total number of threads                    |
-| -c  | include close in timing calculation        |
-| -e  | include flush in timing calculation        |
-| -w  | keep temporary files for read test         |
-| -+n | skip re-test phase                         |
-| -I  | use direct IO                              |
-| -O  | return result in OPS                       |
+* Below are explanation of IOzone command-line options
+
+| Option | Remarks                                    |
+|--------|--------------------------------------------|
+| -i     | test mode (0: write, 1: read, 2: random IO |
+| -s     | file size per thread                       |
+| -r     | record size                                |
+| -+m    | hostfile                                   |
+| -t     | total number of threads                    |
+| -c     | include close in timing calculation        |
+| -e     | include flush in timing calculation        |
+| -w     | keep temporary files for read test         |
+| -+n    | skip re-test phase                         |
+| -I     | use direct IO                              |
+| -O     | return result in OPS                       |
+
+### Hostfile 
+```
+gpu41 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu41 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu41 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu41 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
+```
+The format of the hostfile are: 
+* hostname of client 
+* absolute path where files are generated during test 
+* absolute path of iozone binary 
+Each line represents one thread. In the above example, we are using 4 thread per host.
