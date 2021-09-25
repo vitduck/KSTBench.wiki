@@ -47,7 +47,7 @@ Optional arguments:
       --prefix        bin/build/output directory
 ```
 * --size should be in power of 2 (default size is 2**25)
-* --mem have three supported mode: DEFAULT, MANAGED, and PAGEFAULT
+* --mem supports three modes including DEFAULT, MANAGED, and PAGEFAULT
 ### Usage 
 * Using default parameters
 ``` 
