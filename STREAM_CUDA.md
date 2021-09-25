@@ -1,5 +1,9 @@
 ## Introduction 
-BabelStream is another implementation of STREAM benchmark that targets heterogeneous platforms using OpenCL, CUDA and SYCL.
+BabelStream is another implementation of STREAM benchmark for heterogeneous platforms using various programming models 
+* OpenMP
+* OpenCL
+* CUDA 
+* SYCL
    
 | BabelStream | Kernel                    | Description                      |
 |-------------|---------------------------|----------------------------------|
@@ -10,11 +14,8 @@ BabelStream is another implementation of STREAM benchmark that targets heterogen
 | dot         | c[i] = a[i] * b[i]        | dot product                      |
 
 ## Using *StreamCuda* class
-### test_stream_cuda.py
-A test script can be implemented as follow. 
-* At least *prefix* should be set via the constructor. 
-* Other parameters can be overridden via built-in command line interface.
-```
+### Test script
+```python
 #!/usr/bin/env python3
 
 from stream_cuda import StreamCuda
@@ -26,7 +27,10 @@ stream.build()
 stream.run()
 stream.summary()
 ```
-### Help message
+* At least *prefix* should be set via the constructor. 
+* Other parameters can be overridden via built-in command line interface.
+
+### Command-line interface
 ```
 usage: test_stream_cuda.py -a sm_70
 
@@ -40,4 +44,25 @@ Optional arguments:
   -s, --size          size of matrix
   -n, --ntimes        run each kernel n times
       --prefix        bin/build/output directory
+```
+
+### Result (Tesla V100)
+```bash
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: cuda/10.1 python/3.9.5
+# Building stream_cuda
+# Output: ../run/STREAM/CUDA/output/20210925_14:44:32/stream-cuda.out
+
+   Copy(GB/s) |   Mul(GB/s) |   Add(GB/s) |   Triad(GB/s) |   Dot(GB/s)
+--------------+-------------+-------------+---------------+-------------
+        793.6 |       790.8 |       817.6 |         818.4 |       846.7
 ```
