@@ -71,7 +71,7 @@ Optional arguments:
   -a, --affinity       thread affinit (close|spread)
       --prefix         bin/build/output directory
 ``` 
-* --size should corresponds to 4 times the lowest level cache (default is 40000000)
+* Array size should be at least 4 times the lowest level cache (default is 40000000)
 
 ### Usage 
 * Using default parameter
