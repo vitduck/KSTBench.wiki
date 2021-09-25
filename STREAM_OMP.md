@@ -135,22 +135,7 @@ stream.summary()
 
 # Environment: python/3.9.5 intel/18.0.2
 # Building stream_omp
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_1.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_2.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_4.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_8.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_16.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_24.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_32.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-close-omp_40.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_1.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_2.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_4.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_8.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_16.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_24.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_32.out
-# Output: ../run/STREAM/OMP/output/20210924_22:37:15/stream-spread-omp_40.out
+...
 
    Thread |   Affinity |   Copy(GB/s) |   Scale(GB/s) |   Add(GB/s) |   Triad(GB/s)
 ----------+------------+--------------+---------------+-------------+---------------
