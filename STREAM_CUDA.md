@@ -42,8 +42,8 @@ Optional arguments:
   -n, --ntimes        run each kernel n times
       --prefix        bin/build/output directory
 ```
-* --size should be in power of 2 (default size is 2**25)
-* --mem supports three models which are *DEFAULT*, *MANAGED*, and *PAGEFAULT*
+* Array size should be in power of 2 (default size is 2**25)
+* Supports memory modes are *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 ### Usage 
 * Using default parameters
 ``` 
