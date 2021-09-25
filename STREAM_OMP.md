@@ -54,7 +54,7 @@ stream.run()
 stream.summary()
 ```
 * At least *prefix* should be set via the constructor. 
-* Other parameters can be overridden via built-in command line interface.
+* Other parameters can be overridden via the built-in command-line interface.
 
 ### Command-line interface
 ```
