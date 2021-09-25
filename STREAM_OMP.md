@@ -39,6 +39,7 @@ OMP_PROC_BIND=spread
 Here the script parses the output of *lscpu* and automatically sets the maximum of threads to 40.
 
 ## Using *StreamOmp* class
+A simple *test_stream_omp.py* can be implemented as following
 ### Test script
 ```python
 #!/usr/bin/env python3
@@ -54,7 +55,6 @@ stream.summary()
 ```
 * At least *prefix* should be set via the constructor. 
 * Other parameters can be overridden via built-in command line interface.
-  * --size should corresponds to 4 times the lowest level cache
 
 ### Command-line interface
 ```
@@ -71,6 +71,18 @@ Optional arguments:
   -a, --affinity       thread affinit (close|spread)
       --prefix         bin/build/output directory
 ``` 
+* --size should corresponds to 4 times the lowest level cache (default is 40000000)
+
+### Usage 
+* Using default parameter
+``` 
+test_stream_omp.py 
+```
+* Using command-line interface 
+```
+test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
+```
+
 ### Result (Xeon Gold 6230)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
