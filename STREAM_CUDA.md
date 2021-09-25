@@ -15,6 +15,7 @@ BabelStream is another implementation of STREAM benchmark for heterogeneous plat
 
 ## Using *StreamCuda* class
 ### Test script
+A simple *test_stream_cuda.py* can be implemented as following
 ```python
 #!/usr/bin/env python3
 
