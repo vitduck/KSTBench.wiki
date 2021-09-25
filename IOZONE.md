@@ -138,3 +138,32 @@ io.summary()
 
 ## Technical implementations
 ### Cache flush
+```
+sync
+echo 1 > /proc/sys/vm/drop_caches
+```
+### IOzone options 
+Write test
+```
+iozone -i 0 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
+```
+Read test 
+```
+iozone -i 1 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
+```
+Random IO test 
+```
+iozone -i 2 -I -O -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
+
+| -i  | test mode (0: write, 1: read, 2: random IO |
+|-----|--------------------------------------------|
+| -s  | file size per thread                       |
+| -r  | record size                                |
+| -+m | hostfile                                   |
+| -t  | total number of threads                    |
+| -c  | include close in timing calculation        |
+| -e  | include flush in timing calculation        |
+| -w  | keep temporary files for read test         |
+| -+n | skip re-test phase                         |
+| -I  | use direct IO                              |
+| -O  | return result in OPS                       |
