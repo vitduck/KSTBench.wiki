@@ -54,6 +54,7 @@ stream.summary()
 ```
 * At least *prefix* should be set via the constructor. 
 * Other parameters can be overridden via built-in command line interface.
+  * --size should corresponds to 4 times the lowest level cache
 
 ### Command-line interface
 ```
