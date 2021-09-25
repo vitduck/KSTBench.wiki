@@ -1,5 +1,5 @@
 ## Introduction 
-BabelStream is another implementation of STREAM benchmark for heterogeneous platforms.
+BabelStream is implementation of STREAM benchmark for heterogeneous platforms.
 
 | BabelStream | Kernel                    | Description                      |
 |-------------|---------------------------|----------------------------------|
