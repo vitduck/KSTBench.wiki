@@ -188,4 +188,5 @@ The format of the hostfile are:
 * hostname of client 
 * absolute path where files are generated during test 
 * absolute path of iozone binary 
+
 Each line represents one thread. In the above example, we are using 4 thread per host.
