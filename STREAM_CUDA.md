@@ -46,7 +46,16 @@ Optional arguments:
   -n, --ntimes        run each kernel n times
       --prefix        bin/build/output directory
 ```
-
+* --size should be in power of 2 (default size is 2**25)
+### Usage 
+* Using default parameters
+``` 
+test_stream_cuda.py 
+```
+* Using command-line interface to set parameters
+```
+test_stream_cuda.py -a sm_35 -n 200
+```
 ### Result (Tesla V100)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
