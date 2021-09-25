@@ -39,8 +39,8 @@ OMP_PROC_BIND=spread
 Here the script parses the output of *lscpu* and automatically sets the maximum of threads to 40.
 
 ## Using *StreamOmp* class
-A simple *test_stream_omp.py* can be implemented as following
 ### Test script
+A simple *test_stream_omp.py* can be implemented as following
 ```python
 #!/usr/bin/env python3
 
