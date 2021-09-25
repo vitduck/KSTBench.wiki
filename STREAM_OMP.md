@@ -90,7 +90,7 @@ Optional arguments:
 
 ### Parameter scan script
 The following scrips demonstrate how to perform parameter scan over thread number and thread affinity.
-```
+```python
 #!/usr/bin/env python3
 
 from stream_omp import StreamOmp
