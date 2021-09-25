@@ -1,10 +1,6 @@
 ## Introduction 
-BabelStream is another implementation of STREAM benchmark for heterogeneous platforms using various programming models 
-* OpenMP
-* OpenCL
-* CUDA 
-* SYCL
-   
+BabelStream is another implementation of STREAM benchmark for heterogeneous platforms.
+
 | BabelStream | Kernel                    | Description                      |
 |-------------|---------------------------|----------------------------------|
 | copy        | c[i] = a[i]               | simple memory copy               |
