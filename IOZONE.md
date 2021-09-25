@@ -154,7 +154,8 @@ iozone -i 1 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n
 Random IO test 
 ```
 iozone -i 2 -I -O -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
-
+```
+### IOzone command-line option
 | -i  | test mode (0: write, 1: read, 2: random IO |
 |-----|--------------------------------------------|
 | -s  | file size per thread                       |
