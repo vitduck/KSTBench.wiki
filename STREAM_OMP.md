@@ -70,7 +70,7 @@ Optional arguments:
   -a, --affinity       thread affinit (close|spread)
       --prefix         bin/build/output directory
 ``` 
-### Result
+### Result (Xeon Gold 6230)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -111,7 +111,7 @@ for affinity in ['close', 'spread']:
 stream.summary()
 ```
 
-### Result
+### Result (Xeon Gold 6230)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
