@@ -78,7 +78,7 @@ Optional arguments:
 ``` 
 test_stream_omp.py 
 ```
-* Using command-line interface 
+* Using command-line interface to set parameters
 ```
 test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
 ```
