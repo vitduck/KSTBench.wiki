@@ -37,12 +37,10 @@ OMP_PLACES=threads
 OMP_PROC_BIND=spread
 ```
 Here the script parses the output of *lscpu* and automatically sets the maximum of threads to 40.
+
 ## Using *StreamOmp* class
-### test_stream_omp.py
-A test script can be implemented as follow. 
-* At least *prefix* should be set via the constructor. 
-* Other parameters can be overridden via built-in command line interface.
-```
+### Test script
+```python
 #!/usr/bin/env python3
 
 from stream_omp import StreamOmp
@@ -54,7 +52,10 @@ stream.build()
 stream.run() 
 stream.summary()
 ```
-### Getting help (-h)
+* At least *prefix* should be set via the constructor. 
+* Other parameters can be overridden via built-in command line interface.
+
+### Command-line interface
 ```
 usage: test_stream_omp.py -t 24 -a spread
 
