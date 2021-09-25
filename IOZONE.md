@@ -37,9 +37,9 @@ Optional arguments:
   -t, --thread_per_host       number of threads/host (default: 4)
       --prefix                bin/build/output directory
 ```
-* Default size is 64 MB per thread 
+* Default file size is 64 MB per thread 
 * Default record size 1 MB which is a standard for LustreFS/BeeGFS 
-* Default thread per client is 4
+* Default number of thread per client is 4
 
 ### Result 
 ```bash
