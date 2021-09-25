@@ -70,8 +70,8 @@ Optional arguments:
   -a, --affinity       thread affinit (close|spread)
       --prefix         bin/build/output directory
 ``` 
-### Result (Intel compiler)
-```
+### Result
+```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
 # Threads: 1
@@ -87,8 +87,9 @@ Optional arguments:
 ----------+------------+--------------+---------------+-------------+---------------
        40 |     spread |        167.9 |         172.0 |       179.0 |         176.4
 ```
-### scan_stream_omp.py
-The following scrips demonstrate how to perform systematic scan over thread number and thread affinity.
+
+### Parameter scan script
+The following scrips demonstrate how to perform parameter scan over thread number and thread affinity.
 ```
 #!/usr/bin/env python3
 
@@ -109,8 +110,9 @@ for affinity in ['close', 'spread']:
 
 stream.summary()
 ```
-### Result (Intel compiler) 
-```
+
+### Result
+```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
 # Threads: 1
