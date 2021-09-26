@@ -38,6 +38,10 @@ Optional arguments:
 * Default segment is 16 
 * Default number of mpi task per node is 8
 
+<p align="center">
+  <img src="https://i.postimg.cc/sfLYSL1m/tutorial-ior-io-pattern.png">
+</p>
+
 ### Examples
 Display help message 
 ```
@@ -154,7 +158,8 @@ mpirun ior -t 1m -b 16m -s 16 -w -r -k -z -e -F -C
 ### Cache effect 
 There are two ways to minimize cache effect in IOR
 * Increase the number segment until the aggregate file size is no longer fits in client's memory 
-* Force MPI processes of client to only read the file that its doesn't write via task reordering (*-C* option). This requires at least 2 nodes to work.
+* Force MPI processes of client to only read the file that its doesn't write via task reordering (*-C* option). 
+This requires at least 2 nodes to work.
 
 <p align="center">
   <img src="https://i.postimg.cc/43hkfqK0/tutorial-ior-reorder-Tasks.png">
