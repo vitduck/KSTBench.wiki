@@ -136,7 +136,7 @@ io.summary()
    256m |    1024K |        4 |        2439.1 |      16268.7 |         1501.8 |        1346.6
 ```
 
-## Technical implementations
+## Detail implementations
 ### Cache flush
 The following commands can be used to flush cache on client:
 ```
