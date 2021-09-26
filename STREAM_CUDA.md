@@ -45,11 +45,11 @@ Optional arguments:
 * Array size should be in power of 2 (default size is 2**25)
 * Supports memory modes are *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 ### Usage 
-* Using default parameters
+Using default parameters
 ``` 
 test_stream_cuda.py 
 ```
-* Using command-line interface to set parameters
+Using command-line interface to set parameters
 ```
 test_stream_cuda.py -a sm_35 -n 200
 ```
