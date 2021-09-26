@@ -143,27 +143,26 @@ io.summary()
 
 ## Detail implementations
 ### Cache flush
-The following commands can be used to flush cache on client:
+The following commands are used to flush cache on clients:
 ```
 sync
 echo 1 > /proc/sys/vm/drop_caches
 ```
-### IOzone test commands
-The following sequences are implemented in *IOZONE* class.
-* Write test
+### IOzone tests
+The benchmark is done in the following order
+Write test
 ```
 iozone -i 0 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
 ```
-* Read test 
+Read test 
 ```
 iozone -i 1 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
 ```
-* Random IO test 
+Random IO test 
 ```
 iozone -i 2 -I -O -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
 ```
-* Below are explanation of IOzone command-line options
-
+### IOzone options
 | Option | Remarks                                    |
 |--------|--------------------------------------------|
 | -i     | test mode (0: write, 1: read, 2: random IO |
@@ -178,7 +177,7 @@ iozone -i 2 -I -O -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n
 | -I     | use direct IO                              |
 | -O     | return result in OPS                       |
 
-### Hostfile 
+### Format of hostfile 
 ```
 gpu41 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
 gpu41 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
