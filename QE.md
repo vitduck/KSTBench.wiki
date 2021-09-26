@@ -157,7 +157,7 @@ qe.summary(sort=1, order='<')
 We skips the case in which number of tasks is less than number of GPUs per node. 
 * The summary() method accept parameters to sort the timing from fastest to slowest. 
 
-### Result
+### Result (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
