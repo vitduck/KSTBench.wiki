@@ -35,4 +35,16 @@ Optional arguments:
 ```
 * Default transfer size is 1M 
 * Default block size is 16M 
-* Default segment 16 
+* Default segment is 16 
+* Default number of mpi task per node is 8
+
+### Examples
+Display help message 
+```
+test_ior.py -h
+```
+Use default parameters
+```
+test_ior.py
+```
+Use command-line interface to set parameters
