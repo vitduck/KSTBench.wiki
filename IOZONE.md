@@ -188,7 +188,7 @@ gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar
 gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
 gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
 ```
-Each line of the hostfile corresponds to one thread having the following format
+Each line of the hostfile corresponds to one thread and has the following format
 * hostname of client 
 * absolute path where files are generated during test 
 * absolute path of iozone binary 
