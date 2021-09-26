@@ -42,11 +42,15 @@ Optional arguments:
 * Default number of thread per client is 4
 
 ### Examples
-Using default parameters
+Display help message 
+```
+test_iozone.py -h 
+```
+Use default parameters
 ``` 
 test_iozone.py 
 ```
-Using command-line interface to set parameters
+Use command-line interface to set parameters
 ```
 test_iozone.py -s 1G -r 4M -t 8
 ```
