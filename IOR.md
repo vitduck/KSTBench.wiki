@@ -33,3 +33,6 @@ Optional arguments:
       --ntasks         number of mpi tasks per node
       --prefix         bin/build/output directory
 ```
+* Default transfer size is 1M 
+* Default block size is 16M 
+* Default segment 16 
