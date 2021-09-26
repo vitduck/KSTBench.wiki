@@ -80,7 +80,7 @@ Use singularity version from NGC:
 ./test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
 
-### Result 
+### Result (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -98,6 +98,27 @@ Use singularity version from NGC:
    Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        1 |       1 |        1 |     217.1
+```
+
+### Result (NGC image)
+```bash
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 pgi/19.1 mpi/openmpi-3.1.5 singularity/3.6.4
+# Using NGC image
+# Output: ../run/QE/output/20210927_00:06:26/Si_512-n2_g2_p2_t1_k1_i1.out
+
+   Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
+--------+--------+---------+----------+---------+----------+-----------
+      2 |      2 |       2 |        1 |       1 |        1 |     172.2
 ```
 
 ### Parameter scan script 
