@@ -181,3 +181,4 @@ We skips the case in which number of tasks is less than number of GPUs per node.
       1 |      1 |       4 |        1 |       1 |        1 |     476.1
       1 |      1 |       2 |        4 |       1 |        1 |     481.6
 ```
+Best performance is obtained when assigning one MPI process per GPU. Performance gain from OpenMP threading is minimal.   
