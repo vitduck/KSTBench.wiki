@@ -71,7 +71,7 @@ Optional arguments:
 ``` 
 * Array size should be at least 4 times the lowest level cache (default is 40000000)
 
-### Usage 
+### Examples
 Using default parameter
 ``` 
 test_stream_omp.py 
