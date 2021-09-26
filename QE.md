@@ -9,9 +9,10 @@ QE is built with NVIDIA HPC toolkit (21.5) using the following configure options
    --with-scalapack=yes      \
    CC=nvcc  
 ```
-* ScaLapack only serves as fallback for cuSOLVER which is now the de-facto solver for QE since 6.7
-* CUDA-related parameters are automatically figured out by the script 
+* ScaLapack only serves as fallback for cuSOLVER which is now the de-facto solver for QE since v6.7
+* CUDA-related parameters are automatically figured out by the script. 
 * Unless *CC* is set to *nvcc*, QE will either crash during startup or fail to utilize OpenMP thread.    
+* Both *pw.x* and *neb.x* are built.
 
 ## Using QE class
 A simple test_qe.py can be implemented as following
@@ -63,6 +64,10 @@ Use command-line interface to set parameters:
 ```
 ./test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
 ```
+use singularity version from NGC: 
+```
+./test_qe.py --sif ../images/QE/QE-6.7.sif
+```
 ## Result 
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
@@ -100,7 +105,7 @@ qe = Qe(
 qe.build()
 
 for nodes in [1, 2]:
-    for ngpus in [2]:
+    for ngpus in [1, 2]:
         for ntasks in [1, 2, 4, 8]:
             if ntasks < ngpus:
                 continue
