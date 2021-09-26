@@ -149,7 +149,6 @@ sync
 echo 1 > /proc/sys/vm/drop_caches
 ```
 ### IOzone tests
-The benchmark is done in the following order
 Write test
 ```
 iozone -i 0 -s 64M -r 1M -+m hostfile -t 8 -c -e -w -+n 
