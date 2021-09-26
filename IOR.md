@@ -48,3 +48,53 @@ Use default parameters
 test_ior.py
 ```
 Use command-line interface to set parameters
+```
+test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
+```
+## Result
+
+## Parameter scan script 
+The following scrips demonstrate how to implement parameter scan 
+```python
+#!/usr/bin/env python3
+
+from ior import Ior
+
+ior = Ior(
+    prefix = '../run/IOR' )
+
+ior.build()
+
+for nodes in [1, 2]: 
+    for ntasks in [1, 2, 4, 8]: 
+        for block in ['4m', '16m', '64m', '256m']:
+            ior.nodes  = nodes 
+            ior.ntasks = ntasks
+            ior.block  = block
+
+            ior.run() 
+
+ior.summary()
+```
+### Result
+
+## Detail implementations
+### IOR tests
+``` 
+mpirun ior -t 1m -b 16m -s 16 -w -r -k -z -e -F -C 
+```
+### IOR options 
+| Option | Remarks                  |
+|--------|--------------------------|
+| -t     | Transfer size            |
+| -b     | Block size               |
+| -s     | Segment count            |
+| -w     | Write test               |
+| -r     | Read test                |
+| -k     | Do not remove file       |
+| -z     | Random access to file    |
+| -e     | fsync() upon write close |
+| -F     | One file per process     |
+| -C     | Task reordering          |
+
+### Cache effect 
