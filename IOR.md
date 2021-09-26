@@ -130,6 +130,7 @@ ior.summary()
       2 |       8 |         1m |     64m |        16 |    16g |        9985.9 |       3942.5 |       9985.9 |      3942.5
       2 |       8 |         1m |    256m |        16 |    64g |       10680.5 |       3947.4 |      10680.5 |      3947.4
 ```
+For single node test, the reading bandwidth is unusually high due to cache effect. 
 
 ## Detail implementations
 ### IOR tests
@@ -151,3 +152,10 @@ mpirun ior -t 1m -b 16m -s 16 -w -r -k -z -e -F -C
 | -C     | Task reordering          |
 
 ### Cache effect 
+There are two ways to minimize cache effect in IOR
+* Increase the number segment until the aggregate file size is no longer fits in client's memory 
+* Force MPI processes of client to only read the file that its doesn't write via task reordering (*-C* option). This requires at least 2 nodes to work.
+
+<p align="center">
+  <img src="https://i.postimg.cc/43hkfqK0/tutorial-ior-reorder-Tasks.png">
+</p>
