@@ -71,11 +71,12 @@ test_iozone.py -s 1G -r 4M -t 8
 --------+----------+----------+---------------+--------------+----------------+---------------
     64m |       1m |        8 |        3702.4 |      14479.2 |         2966.6 |        2420.6
 ```
-* The first index in output file name corresponds to IOZONE's mode: 
-  * 0: write 
-  * 1: read 
-  * 2: random I/O
-* The read bandwidth is abnormally high as expected due to cache effect. 
+The first index in output file name corresponds to IOZONE's mode: 
+* 0: write 
+* 1: read 
+* 2: random I/O  
+
+The read bandwidth is abnormally high as expected due to cache effect. 
 
 ### Parameter scan script 
 The following scrips demonstrate how to implement parameter scan over file size, record size and thread per client
