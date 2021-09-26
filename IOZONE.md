@@ -41,7 +41,7 @@ Optional arguments:
 * Default record size 1 MB which is a standard for LustreFS/BeeGFS 
 * Default number of thread per client is 4
 
-### Usage 
+### Examples
 Using default parameters
 ``` 
 test_iozone.py 
