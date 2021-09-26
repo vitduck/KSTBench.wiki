@@ -24,6 +24,7 @@ QE is built with NVIDIA HPC toolkit (21.5) using the following configure options
 * NEB requires at least one image per GPU. 
 
 ## Using QE class
+### Test scritp
 A simple test_qe.py can be implemented as following
 ```python
 #!/usr/bin/env python3
@@ -40,7 +41,8 @@ qe.summary()
 ```
 * At least prefix should be set via the constructor.
 * Other parameters can be overridden via the built-in command-line interface.
-## Command-line interface 
+
+### Command-line interface 
 ```
 usage: test_qe.py -i Si.in --sif QE-6.7.sif
 
@@ -60,7 +62,7 @@ Optional arguments:
       --sif            singulariy image
       --prefix         bin/build/output directory
 ```
-## Examples 
+### Examples 
 Display help message:
 ```
 test_qe.py -h
@@ -77,7 +79,8 @@ Use singularity version from NGC:
 ```
 ./test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
-## Result 
+
+### Result 
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -96,7 +99,8 @@ Use singularity version from NGC:
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        1 |       1 |        1 |     217.1
 ```
-## Parameter scan script 
+
+### Parameter scan script 
 The following scrips demonstrate how to perform parameter scan over
 * number of nodes 
 * number of GPU per node 
@@ -131,3 +135,49 @@ qe.summary(sort=1, order='<')
 ```
 We skips the case in which number of tasks is less than number of GPUs per node. 
 * The summary() method accept parameters to sort the timing from fastest to slowest. 
+
+### Result
+```bash
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+...
+   Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
+--------+--------+---------+----------+---------+----------+-----------
+      2 |      2 |       2 |        4 |       1 |        1 |     194.7
+      2 |      2 |       2 |        2 |       1 |        1 |     199.1
+      2 |      2 |       4 |        4 |       1 |        1 |     201.8
+      2 |      2 |       4 |        2 |       1 |        1 |     204.0
+      2 |      2 |       2 |        1 |       1 |        1 |     207.2
+      2 |      2 |       4 |        1 |       1 |        1 |     207.7
+      2 |      1 |       1 |        1 |       1 |        1 |     254.8
+      2 |      1 |       1 |        2 |       1 |        1 |     259.2
+      2 |      1 |       2 |        4 |       1 |        1 |     260.1
+      2 |      1 |       2 |        2 |       1 |        1 |     264.4
+      2 |      1 |       4 |        4 |       1 |        1 |     266.7
+      2 |      1 |       4 |        2 |       1 |        1 |     272.6
+      2 |      1 |       2 |        1 |       1 |        1 |     272.7
+      2 |      1 |       1 |        4 |       1 |        1 |     274.5
+      2 |      1 |       4 |        1 |       1 |        1 |     275.8
+      1 |      2 |       4 |        4 |       1 |        1 |     354.1
+      1 |      2 |       4 |        2 |       1 |        1 |     360.0
+      1 |      2 |       2 |        1 |       1 |        1 |     360.5
+      1 |      2 |       2 |        2 |       1 |        1 |     364.2
+      1 |      2 |       4 |        1 |       1 |        1 |     367.0
+      1 |      2 |       2 |        4 |       1 |        1 |     380.5
+      1 |      1 |       1 |        1 |       1 |        1 |     412.6
+      1 |      1 |       1 |        2 |       1 |        1 |     413.6
+      1 |      1 |       1 |        4 |       1 |        1 |     416.0
+      1 |      1 |       2 |        1 |       1 |        1 |     461.3
+      1 |      1 |       2 |        2 |       1 |        1 |     465.1
+      1 |      1 |       4 |        2 |       1 |        1 |     468.4
+      1 |      1 |       4 |        4 |       1 |        1 |     468.9
+      1 |      1 |       4 |        1 |       1 |        1 |     476.1
+      1 |      1 |       2 |        4 |       1 |        1 |     481.6
+```
