@@ -1,5 +1,17 @@
 ## Introduction
-
+QE is built with NVIDIA HPC toolkit (21.5) using the following configure options: 
+```bash
+./configure                  \
+   --enable-openmp           \
+   --with-cuda=[...]         \
+   --with-cuda-cc=[...]      \
+   --with-cuda-runtime=[...] \
+   --with-scalapack=yes      \
+   CC=nvcc  
+```
+* ScaLapack only serves as fallback for cuSOLVER which is now the de-facto solver for QE since 6.7
+* CUDA-related parameters are automatically figured out by the script 
+* Unless *CC* is set to *nvcc*, QE will either crash during startup or fail to utilize OpenMP thread.    
 
 ## Using QE class
 A simple test_qe.py can be implemented as following
@@ -75,7 +87,7 @@ The following scrips demonstrate how to perform parameter scan over
 * number of nodes 
 * number of GPU per node 
 * number of MPI tasks per node 
-* number of omp_num_thread
+* number of OpenMP threads
 ```python
 #!/usr/bin/env python3
 
@@ -93,6 +105,7 @@ for nodes in [1, 2]:
             if ntasks < ngpus:
                 continue
             for omp in [1, 2, 4]:
+                qe.nodes  = nodes
                 qe.ngpus  = ngpus
                 qe.ntasks = ntasks
                 qe.omp    = omp
@@ -102,3 +115,5 @@ for nodes in [1, 2]:
 #  qe.summary()
 qe.summary(sort=1, order='<')
 ```
+We skips the case in which number of tasks is less than number of GPUs per node. 
+* The summary() method accept parameters to sort the timing from fastest to slowest. 
