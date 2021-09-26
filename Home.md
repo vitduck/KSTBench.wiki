@@ -4,3 +4,5 @@
 4. [IOR](https://github.com/vitduck/KSTBench/wiki/IOR)
 5. [QE](https://github.com/vitduck/KSTBench/wiki/QE)
 6. [GROMACS](https://github.com/vitduck/KSTBench/wiki/GROMACS)
+7. [HPL](https://github.com/vitduck/KSTBench/wiki/HPL)
+8. [HPCG](https://github.com/vitduck/KSTBench/wiki/HPCG)
