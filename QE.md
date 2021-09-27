@@ -16,12 +16,13 @@ QE is built with NVIDIA HPC toolkit (21.5) using the following configure options
 
 ## Using QE class
 ### Inputs 
-| Input         | N   | DFT | ecutwfc | ecutrho | ecutfock | nimage | kpoints | nqx1 | nqx2 | nqx3 | Parallelization  |
-|---------------|-----|-----|---------|---------|----------|--------|---------|------|------|------|------------------|
-| Ausurf_112.in | 112 | PBE | 30      | 120     | -        | -      | 2       | -    | -    | -    | -npool           |
-| Si_512.in     | 512 | PBE | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
-| Si_64.in      | 64  | HSE | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
-| Si_neb.in     | 64  | PBE | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
+| Input         | DFT | ecutwfc | ecutrho | ecutfock | nimage | kpoints | nqx1 | nqx2 | nqx3 | Parallelization  |
+|---------------|-----|---------|---------|----------|--------|---------|------|------|------|------------------|
+| Ausurf_112.in | PBE | 30      | 120     | -        | -      | 2       | -    | -    | -    | -npool           |
+| Si_512.in     | PBE | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
+| Si_64.in      | HSE | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
+| Si_neb.in     | PBE | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
+
 ### Test scritp
 A simple test_qe.py can be implemented as following
 ```python
