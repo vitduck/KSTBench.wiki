@@ -22,8 +22,6 @@ QE is built with NVIDIA HPC toolkit (21.5) using the following configure options
 | Si_64.in      | 64  | HSE | ~O(N^5)     | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
 | Si_neb.in     | 64  | PBE | ~O(N^3)     | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
 
-* NEB calculation requires at least one image per GPU when using *-nimage* parallelization
-
 ## Using QE class
 ### Test scritp
 A simple test_qe.py can be implemented as following
@@ -78,13 +76,16 @@ Use command-line interface to set parameters:
 * 4 MPI taks per node, i.e 2 MPI tasks per GPU 
 * 4 OpenMP threads
 ```
-./test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
+test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
 ```
-Use singularity version from NGC: 
+Use command-line to switch to NEB calculations: 
+```
+test_qe.py --input ../input/QE/Si_neb.in --neb --nimage 2 
+```
+Use QE singularity image for NGC:
 ```
 ./test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
-
 ### Result (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
