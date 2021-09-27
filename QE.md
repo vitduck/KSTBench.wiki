@@ -1,5 +1,5 @@
 ## Introduction
-QE is built with NVIDIA HPC toolkit (21.5) using the following configure options: 
+QE is built from source using NVIDIA HPC toolkit (21.5) with the following configure options: 
 ```bash
 ./configure                  \
    --enable-openmp           \
