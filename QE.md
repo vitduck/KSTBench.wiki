@@ -13,7 +13,7 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 * The three CUDA-related parameters are automatically figured out during build phase by QE class. 
 * Unless *CC* is set to *nvcc*, QE crashes during startup at worst or fail to utilize OpenMP thread at best.  
   * This is a known issue of the QE toolchains with the introduction of NVIDIA HPC Toolkit.
-  * cuSOLVER prior to 11.x may fail to diagonalize large matrices. 
+  * cuSOLVER prior to CUDA 11.x may fail to diagonalize large matrices. 
 * Both *pw.x* and *neb.x* binaries are built.
 
 ## Using QE class
@@ -184,6 +184,8 @@ We skips the case in which number of tasks is less than number of GPUs per node.
 
 # GPU 0: Tesla V100-PCIE-32GB
 # GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 nvidia_hpc_sdk/21.5
 ...
    Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
 --------+--------+---------+----------+---------+----------+-----------
