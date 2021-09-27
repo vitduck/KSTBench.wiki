@@ -21,7 +21,8 @@ QE is built with NVIDIA HPC toolkit (21.5) using the following configure options
 | Si_512.in     | 512 | PBE | ~O(N^3)     | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
 | Si_64.in      | 64  | HSE | ~O(N^5)     | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
 | Si_neb.in     | 64  | PBE | ~O(N^3)     | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
-* NEB requires at least one image per GPU. 
+
+* NEB calculation requires at least one image per GPU when using *-nimage* parallelization
 
 ## Using QE class
 ### Test scritp
@@ -72,6 +73,10 @@ Use default parameters:
 test_qe.py
 ```
 Use command-line interface to set parameters:
+* 2 nodes 
+* 2 GPUs per node 
+* 4 MPI taks per node, i.e 2 MPI tasks per GPU 
+* 4 OpenMP threads
 ```
 ./test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
 ```
@@ -99,6 +104,13 @@ Use singularity version from NGC:
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        1 |       1 |        1 |     217.1
 ```
+Output file name, for example *Si_512-n2_g2_p2_t1_k1_i1.out* is indexed by: 
+* number of nodes 
+* number of GPUs per nodes 
+* number of MPI tasks per node 
+* number of OpenMP threads 
+* npool 
+* nimage 
 
 ### Result (NGC image)
 ```bash
@@ -120,6 +132,7 @@ Use singularity version from NGC:
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        1 |       1 |        1 |     172.2
 ```
+QE NGC image does not work with NVIDIA HPC (21.5). Source built OpenMPI is used here instead. 
 
 ### Parameter scan script 
 The following scrips demonstrate how to perform parameter scan over
@@ -155,7 +168,7 @@ for nodes in [1, 2]:
 qe.summary(sort=1, order='<')
 ```
 We skips the case in which number of tasks is less than number of GPUs per node. 
-* The summary() method accept parameters to sort the timing from fastest to slowest. 
+* The summary() method accept additional parameters to sort the timing from fastest to slowest. 
 
 ### Result (source build)
 ```bash
