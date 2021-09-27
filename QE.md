@@ -12,9 +12,9 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 * ScaLapack only serves as fallback for cuSOLVER which is now the de-facto solver for QE since v6.7
 * The three CUDA-related parameters are automatically figured out during build phase by QE class. 
 * Unless *CC* is set to *nvcc*, QE crashes during startup at worst or fail to utilize OpenMP thread at best.  
-  * This is a known issue with QE toolchains with the introduction of to NVIDIA HPC Toolkit.
-  * cuSOLVER version prior to 11.x also fails to diagonalize large matrices. 
-* Both *pw.x* and *neb.x* are built.
+  * This is a known issue of the QE toolchains with the introduction of NVIDIA HPC Toolkit.
+  * cuSOLVER prior to 11.x may fail to diagonalize large matrices. 
+* Both *pw.x* and *neb.x* binaries are built.
 
 ## Using QE class
 ### Inputs 
@@ -23,10 +23,10 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 | Ausurf_112.in | PBE | 30      | 120     | -        | -      | 2       | -    | -    | -    | -npool           |
 | Si_512.in     | PBE | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
 | Si_64.in      | HSE | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
-| Si_neb.in     | PBE | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
+| Si_neb.in     | NEB| 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
 
 ### Test scritp
-A simple test_qe.py can be implemented as following
+A simple *test_qe.py* can be implemented as following
 ```python
 #!/usr/bin/env python3
 
@@ -80,11 +80,11 @@ Use command-line interface to set parameters:
 ```
 test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
 ```
-Use command-line to switch to NEB calculations: 
+Use command-line interface to switch to NEB calculations: 
 ```
 test_qe.py --input ../input/QE/Si_neb.in --neb --nimage 2 
 ```
-Use QE singularity image for NGC:
+Use QE singularity image from NGC:
 ```
 ./test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
