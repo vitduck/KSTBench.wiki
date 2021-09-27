@@ -18,8 +18,8 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 
 ## Using QE class
 ### Inputs 
-| Input         | DFT | ecutwfc | ecutrho | ecutfock | nimage | kpoints | nqx1 | nqx2 | nqx3 | Mode             |
-|---------------|-----|---------|---------|----------|--------|---------|------|------|------|------------------|
+| Input         | DFT | ecutwfc | ecutrho | ecutfock | nimage | kpoints | nqx1 | nqx2 | nqx3 | Parallel           |
+|:---------------|-----|---------|---------|----------|--------|---------|------|------|------|:------------------|
 | Ausurf_112.in | PBE | 30      | 120     | -        | -      | 2       | -    | -    | -    | -npool           |
 | Si_512.in     | PBE | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
 | Si_64.in      | HSE | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
