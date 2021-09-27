@@ -11,7 +11,9 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 ```
 * ScaLapack only serves as fallback for cuSOLVER which is now the de-facto solver for QE since v6.7
 * The three CUDA-related parameters are automatically figured out during build phase by QE class. 
-* Unless *CC* is set to *nvcc*, QE will either crash during startup or fail to utilize OpenMP thread. This is a known issue with QE toolchains due to NVIDIA HPC Toolkit.
+* Unless *CC* is set to *nvcc*, QE crashes during startup at worst or fail to utilize OpenMP thread at best.  
+  * This is a known issue with QE toolchains with the introduction of to NVIDIA HPC Toolkit.
+  * cuSOLVER version prior to 11.x also fails to diagonalize large matrices. 
 * Both *pw.x* and *neb.x* are built.
 
 ## Using QE class
