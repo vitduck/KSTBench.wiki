@@ -77,7 +77,7 @@ test_iozone.py -s 1G -r 4M -t 8
 --------+----------+----------+---------------+--------------+----------------+---------------
     64m |       1m |        8 |        3702.4 |      14479.2 |         2966.6 |        2420.6
 ```
-Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed as following: 
+Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed by: 
 * mode (0: write, 1: read, 2: random I/O)
 * file size 
 * record size    
