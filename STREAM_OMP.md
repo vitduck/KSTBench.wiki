@@ -74,19 +74,18 @@ Optional arguments:
 * Array size should be at least 4 times the lowest level cache (default is 40000000)
 
 ### Examples
-Display help message 
+Display help message: 
 ```
 test_stream_omp.py -h
 ```
-Use default parameters
+Use default parameters:
 ``` 
 test_stream_omp.py 
 ```
-Use command-line interface to set parameters
+Use command-line interface to set parameters:
 ```
 test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
 ```
-
 ### Result (Xeon Gold 6230)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
