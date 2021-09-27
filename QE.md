@@ -88,7 +88,7 @@ Use QE singularity image from NGC:
 ```
 ./test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
-### Test result (source build)
+### Test output (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -115,7 +115,7 @@ Output file name, for example *Si_512-n2_g2_p2_t1_k1_i1.out* is indexed by:
 * npool 
 * nimage 
 
-### Test result (NGC image)
+### Test output (NGC image)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -173,7 +173,7 @@ qe.summary(sort=1, order='<')
 We skips the case in which number of tasks is less than number of GPUs per node. 
 * The summary() method accept additional parameters to sort the timing from fastest to slowest. 
 
-### Scan result (source build)
+### Scan output (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
