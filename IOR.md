@@ -43,15 +43,18 @@ Optional arguments:
 </p>
 
 ### Examples
-Display help message 
+Display help message: 
 ```
 test_ior.py -h
 ```
-Use default parameters
+Use default parameters:
 ```
 test_ior.py
 ```
-Use command-line interface to set parameters
+Use command-line interface to set parameters: 
+* 64MB block size 
+* 4MB transfer size 
+* 16 segment per file
 ```
 test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 ```
@@ -74,7 +77,10 @@ test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 ```
 
 ## Parameter scan script 
-The following scrips demonstrate how to implement parameter scan 
+The following scrips demonstrate how to implement parameter scan over: 
+* number of nodes 
+* number of client per node 
+* block size 
 ```python
 #!/usr/bin/env python3
 
@@ -138,6 +144,7 @@ For single node test, the reading bandwidth is unusually high due to cache effec
 
 ## Detail implementations
 ### IOR tests
+IOR is configured to run with the following options:
 ``` 
 mpirun ior -t 1m -b 16m -s 16 -w -r -k -z -e -F -C 
 ```
