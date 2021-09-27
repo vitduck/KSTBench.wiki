@@ -86,7 +86,7 @@ Use QE singularity image for NGC:
 ```
 ./test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
-### Result (source build)
+### Test result (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -113,7 +113,7 @@ Output file name, for example *Si_512-n2_g2_p2_t1_k1_i1.out* is indexed by:
 * npool 
 * nimage 
 
-### Result (NGC image)
+### Test result (NGC image)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -135,7 +135,7 @@ Output file name, for example *Si_512-n2_g2_p2_t1_k1_i1.out* is indexed by:
 ```
 QE NGC image does not work with NVIDIA HPC (21.5). Source built OpenMPI is used here instead. 
 
-### Parameter scan script 
+### Scan script 
 The following scrips demonstrate how to perform parameter scan over
 * number of nodes 
 * number of GPU per node 
@@ -171,7 +171,7 @@ qe.summary(sort=1, order='<')
 We skips the case in which number of tasks is less than number of GPUs per node. 
 * The summary() method accept additional parameters to sort the timing from fastest to slowest. 
 
-### Result (source build)
+### Scan result (source build)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
