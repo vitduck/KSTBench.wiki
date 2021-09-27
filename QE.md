@@ -14,15 +14,14 @@ QE is built with NVIDIA HPC toolkit (21.5) using the following configure options
 * Unless *CC* is set to *nvcc*, QE will either crash during startup or fail to utilize OpenMP thread. This is a known issue with QE toolchains due to NVIDIA HPC Toolkit.
 * Both *pw.x* and *neb.x* are built.
 
-## Inputs 
+## Using QE class
+### Inputs 
 | Input         | N   | DFT | Scalability | ecutwfc | ecutrho | ecutfock | nimage | kpoints | nqx1 | nqx2 | nqx3 | Parallelization  |
 |---------------|-----|-----|-------------|---------|---------|----------|--------|---------|------|------|------|------------------|
 | Ausurf_112.in | 112 | PBE | ~O(N^3)     | 30      | 120     | -        | -      | 2       | -    | -    | -    | -npool           |
 | Si_512.in     | 512 | PBE | ~O(N^3)     | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
 | Si_64.in      | 64  | HSE | ~O(N^5)     | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
 | Si_neb.in     | 64  | PBE | ~O(N^3)     | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
-
-## Using QE class
 ### Test scritp
 A simple test_qe.py can be implemented as following
 ```python
