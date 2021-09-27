@@ -1,5 +1,5 @@
 ## Introduction 
-BabelStream is implementation of STREAM benchmark for heterogeneous platforms.
+[BabelStream](https://uob-hpc.github.io/BabelStream/) is implementation of STREAM benchmark for heterogeneous platforms.
 
 | BabelStream | Kernel                    | Description                      |
 |-------------|---------------------------|----------------------------------|
@@ -43,17 +43,20 @@ Optional arguments:
       --prefix        bin/build/output directory
 ```
 * Array size should be in power of 2 (default size is 2**25)
-* Supports memory modes are *DEFAULT*, *MANAGED*, and *PAGEFAULT*
+* Supported memory modes include *DEFAULT*, *MANAGED*, and *PAGEFAULT*
+
 ### Examples
-Display help message 
+Display help message: 
 ```
 test_stream_cuda.py -h
 ```
-Use default parameters
+Use default parameters:
 ``` 
 test_stream_cuda.py 
 ```
-Use command-line interface to set parameters
+Use command-line interface to set parameters:
+* Tesla K40 (sm_35)
+* Run each kernel 200 times intead of 100 times (default)
 ```
 test_stream_cuda.py -a sm_35 -n 200
 ```
