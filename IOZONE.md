@@ -1,9 +1,8 @@
 ## Introduction
 IOzone class is configured to performs N-N sequential reads and write benchmark. This means that each threads creats its own data file. For meaning result, cache effect must be eliminated by either: 
 * Choose a aggregate file size that is at least two times the client nodes' memory 
-* Flush operating system's cache on client nodes in between each test (root privilege is required) 
-
-Random I/O is then performed on files created during the sequential reads and writes.
+* Flush operating system's cache on client nodes in between each test (root privilege is required)   
+Random I/O is then performed on files that are previously created during the sequential reads and writes.
 
 ## Using *IOZONE* class
 ### Test script
@@ -42,15 +41,18 @@ Optional arguments:
 * Default number of thread per client is 4
 
 ### Examples
-Display help message 
+Display help message: 
 ```
 test_iozone.py -h 
 ```
-Use default parameters
+Use default parameters:
 ``` 
 test_iozone.py 
 ```
-Use command-line interface to set parameters
+Use command-line interface to set parameters: 
+* 1GB data file created per thread 
+* 4MB record size 
+* 8 threads per client
 ```
 test_iozone.py -s 1G -r 4M -t 8
 ```
@@ -75,15 +77,19 @@ test_iozone.py -s 1G -r 4M -t 8
 --------+----------+----------+---------------+--------------+----------------+---------------
     64m |       1m |        8 |        3702.4 |      14479.2 |         2966.6 |        2420.6
 ```
-The first index in output file name corresponds to IOZONE's mode: 
-* 0: write 
-* 1: read 
-* 2: random I/O  
+Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed as following: 
+* mode (0: write, 1: read, 2: random I/O)
+* file size 
+* record size    
+* total number of thread  
 
-The read bandwidth is abnormally high as expected due to cache effect. 
+Here, the read bandwidth is unsually high as expected due to cache effect. 
 
 ### Parameter scan script 
-The following scrips demonstrate how to implement parameter scan over file size, record size and thread per client
+The following scrips demonstrate how to implement parameter scan over 
+* file size
+* record size 
+* number of thread thread per client
 ```python
 #!/usr/bin/env python3
 
@@ -143,7 +149,7 @@ io.summary()
 
 ## Detail implementations
 ### Cache flush
-The following commands are used to flush cache on clients:
+The following commands are used to flush cache on clients if the script is run with root previleges
 ```
 sync
 echo 1 > /proc/sys/vm/drop_caches
@@ -187,9 +193,9 @@ gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar
 gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
 gpu42 /scratch/optpar01/demo/run/IOZONE/output/20210925_23:05:42 /scratch/optpar01/demo/run/IOZONE/bin/iozone
 ```
-Each line of the hostfile corresponds to one thread and has the following format
-* hostname of client 
-* absolute path where files are generated during test 
-* absolute path of iozone binary 
+Each line of the hostfile corresponds to one thread and has the following format: 
+* Hostname of the client 
+* Absolute path where files are written and read during the tests 
+* Absolute path of iozone binary 
 
-In the above example, we are using 4 thread per host.
+In the above example, we are using 4 threads per host, i.ie 8 threads in total.
