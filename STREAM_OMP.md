@@ -83,6 +83,10 @@ Use default parameters:
 test_stream_omp.py 
 ```
 Use command-line interface to set parameters:
+* Set array size of 80000000 
+* Run each kernel 200 times instead of 100 times (default) 
+* Use 16 OpenMP threads 
+* Put thread as close as possible to each other. 
 ```
 test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
 ```
