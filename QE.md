@@ -64,6 +64,14 @@ Optional arguments:
       --prefix         bin/build/output directory
 ```
 ### Examples 
+Load required modules (source build):
+```
+module load python/3.9.5 nvidia_hpc_sdk/21.5
+```
+Load required modules (NGC):
+```
+module load python/3.9.5 pgi/19.1 mpi/openmpi-3.1.5 singularity/3.6.4
+```
 Display help message:
 ```
 test_qe.py -h
@@ -86,7 +94,7 @@ test_qe.py --input ../input/QE/Si_neb.in --neb --nimage 2
 ```
 Use QE singularity image from NGC:
 ```
-./test_qe.py --sif ../images/QE/QE-6.7.sif
+test_qe.py --sif ../images/QE/QE-6.7.sif
 ```
 ### Test output (source build)
 ```bash
@@ -171,7 +179,7 @@ for nodes in [1, 2]:
 qe.summary(sort=1, order='<')
 ```
 We skips the case in which number of tasks is less than number of GPUs per node. 
-* The summary() method accept additional parameters to sort the timing from fastest to slowest. 
+* The ```summary()``` method can accept additional parameters to sort the timing from fastest to slowest. 
 
 ### Scan output (source build)
 ```bash
@@ -187,6 +195,7 @@ We skips the case in which number of tasks is less than number of GPUs per node.
 
 # Environment: python/3.9.5 nvidia_hpc_sdk/21.5
 ...
+
    Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        4 |       1 |        1 |     194.7
@@ -223,3 +232,5 @@ We skips the case in which number of tasks is less than number of GPUs per node.
 QE-GPU has the following performance characteristics:
 * Best performance is obtained when assigning one MPI process per GPU. 
 * Performance gain from OpenMP threading is rather minimal.   
+
+### CPU-GPU Affinity
