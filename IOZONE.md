@@ -1,6 +1,5 @@
 ## Introduction
-IOzone class is configured to performs N-N sequential reads and write benchmark. This means that each threads creats its own data file.  
-For meaning result, cache effect must be eliminated by either: 
+IOzone class is configured to performs N-N sequential reads and write benchmark. This means that each threads creats its own data file. For meaning result, cache effect must be eliminated by either: 
 * Choose a aggregate file size that is at least two times the client nodes' memory 
 * Flush operating system's cache on client nodes in between each test (root privilege is required) 
 
