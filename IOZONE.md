@@ -198,4 +198,4 @@ Each line of the hostfile corresponds to one thread and has the following format
 * Absolute path where files are written and read during the tests 
 * Absolute path of iozone binary 
 
-In the above example, we are using 4 threads per host, i.ie 8 threads in total.
+In the above example, we are using 4 threads per host, *i.e* 8 threads in total.
