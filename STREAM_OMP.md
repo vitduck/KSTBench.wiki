@@ -107,6 +107,9 @@ test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
 ----------+------------+--------------+---------------+-------------+---------------
        40 |     spread |        167.9 |         172.0 |       179.0 |         176.4
 ```
+Output filename, for example *stream-spread-omp_40.out*, is indexed as following:
+* thread affinity (close|spread)
+* number of thread 
 
 ### Parameter scan script
 The following scrips demonstrate how to perform parameter scan over 
