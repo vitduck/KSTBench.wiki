@@ -33,10 +33,11 @@ Optional arguments:
       --ntasks         number of mpi tasks per node
       --prefix         bin/build/output directory
 ```
-* Default transfer size is 1M 
-* Default block size is 16M 
-* Default segment is 16 
-* Default number of mpi task per node is 8
+The default parameters are: 
+* 1MB transfer size
+* 16MB block size
+* 16 segment per file 
+* 8 MPI tasks per client
 
 <p align="center">
   <img src="https://i.postimg.cc/sfLYSL1m/tutorial-ior-io-pattern.png">
@@ -55,6 +56,8 @@ Use command-line interface to set parameters:
 * 64MB block size 
 * 4MB transfer size 
 * 16 segment per file
+* 2 nodes 
+* 16 MPI tasks per client
 ```
 test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 ```
@@ -75,6 +78,12 @@ test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 --------+---------+------------+---------+-----------+--------+---------------+--------------+--------------+-------------
       2 |       8 |         1m |     16m |        16 |     4g |        5130.1 |       3795.1 |       5130.1 |      3795.1
 ```
+The output file name, for example *ior-n2-p8-t1m-b16m-s16* is indexed by: 
+* number of node 
+* number of MPI tasks per node 
+* transfer size 
+* blocksize 
+* segment count per file
 
 ## Parameter scan script 
 The following scrips demonstrate how to implement parameter scan over: 
@@ -143,7 +152,7 @@ ior.summary()
 For single node test, the reading bandwidth is unusually high due to cache effect. 
 
 ## Detail implementations
-### IOR tests
+### IOR command
 IOR is configured to run with the following options:
 ``` 
 mpirun ior -t 1m -b 16m -s 16 -w -r -k -z -e -F -C 
