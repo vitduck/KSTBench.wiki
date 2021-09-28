@@ -7,11 +7,72 @@ KISTI
 256 256 256
 60
 ```
-The format of input file is as following: 
+The format of input file: 
 * 1st line: comment 
 * 2nd line: comment 
 * 3rd line: a grid of ```256x256x256``` is recommended for K40, V100 
-* 4th line: a simulation of 3600s is recommended for rated performance 
+* 4th line: a simulation of ```3600```s is recommended for rated performance 
 
 ## Using HPCG class 
-### 
+### Test script 
+A simple ```test_hpcg.py``` can be implemented as following
+```python
+#!/usr/bin/env python3 
+
+from hpcg import Hpcg
+
+hpcg = Hpcg(
+    prefix = '../run/HPCG',
+    sif    = '../images/hpc-benchmarks_20.10-hpcg.sif')
+
+hpcg.run() 
+hpcg.summary()
+#hpl.summary(sort=1, order='>')
+```
+### Help message
+```
+usage: test_hpcg.py -g 256 256 256 -t 60 --omp 8 --sif hpc-benchmarks_20.10-hpcg.sif
+
+HPCG benchmark
+
+Optional arugments:
+  -h, --help           show this help message and exit
+  -v, --version        show program's version number and exit
+  -g, --grid           3-dimensional grid
+  -t, --time           targeted run time
+      --nodes          number of nodes
+      --ngpus          number of gpus per node
+      --omp            number of omp threads
+      --sif            path of singularity images
+      --prefix         bin/build/output dir
+```
+### Scan script
+The following scrips demonstrate how to perform parameter scan over:
+* number of nodes 
+* grid size
+* number of GPUs per node 
+* number of OpenMP threads 
+
+```python
+#!/usr/bin/env python3 
+
+from hpcg import Hpcg
+
+hpcg = Hpcg(
+    prefix = '../run/HPCG',
+    sif    = '../images/hpc-benchmarks_20.10-hpcg.sif')
+
+for nodes in [1, 2]:
+    for ngpus in [1, 2]: 
+        for omp in [1, 2, 4]: 
+            for grid in [64, 128, 256]: 
+                hpcg.nodes = nodes
+                hpcg.ngpus = ngpus
+                hpcg.omp   = omp
+                hpcg.grid  = [grid, grid, grid]
+                
+                hpcg.run() 
+
+# hpcg.summary()
+hpcg.summary(sort=1, order='>')
+```
