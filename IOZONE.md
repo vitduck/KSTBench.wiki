@@ -20,8 +20,15 @@ iozone.run()
 iozone.summary()
 ```
 
-* Parameters can be overridden via the built-in command-line interface.
+### Attributes 
+| Attribute       | Option            | Default                  |
+|-----------------|------------------ |--------------------------|
+| size            | --size            | 64 MB                    |
+| record          | --record          | 1 MB (For Lustre/BeeGFS) |
+| thread_per_host | --thread_per_host | 4                        |
+| prefix          | --prefix          | ./                       |
 
+* Parameters can be overridden via the built-in command-line interface.
 
 ### Examples
 Display help message: 
@@ -33,13 +40,14 @@ Use default parameters:
 test_iozone.py 
 ```
 Use command-line interface to set parameters: 
-* 1GB data file created per thread 
-* 4MB record size 
-* 8 threads per client
 ```
 test_iozone.py -s 1G -r 4M -t 8
 ```
-### Help message
+* 1GB data file created per thread 
+* 4MB record size 
+* 8 threads per client
+
+### Help message 
 ```
 usage: test_iozone.py -s 1G -r 1M -t 8
 
@@ -53,7 +61,7 @@ Optional arguments:
   -t, --thread_per_host       number of threads/host (default: 4)
       --prefix                bin/build/output directory
 ```
-### Output
+### Test output 
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -64,15 +72,15 @@ Optional arguments:
 
 # Environment: python/3.9.5
 # Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210925_22:14:57/iozone-0-64m-1m-thr_8.out
+# Output: ../run/IOZONE/output/20210928_13:22:29/iozone-i0-n1-t4-s64m-r1m.out
 # Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210925_22:14:57/iozone-1-64m-1m-thr_8.out
+# Output: ../run/IOZONE/output/20210928_13:22:29/iozone-i1-n1-t4-s64m-r1m.out
 # Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210925_22:14:57/iozone-2-64m-1m-thr_8.out
+# Output: ../run/IOZONE/output/20210928_13:22:29/iozone-i2-n1-t4-s64m-r1m.out
 
-   Size |   Record |   Thread |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
---------+----------+----------+---------------+--------------+----------------+---------------
-    64m |       1m |        8 |        3702.4 |      14479.2 |         2966.6 |        2420.6
+   Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
+--------+----------+--------+----------+---------------+--------------+----------------+---------------
+      1 |        4 |    64m |       1m |        2687.6 |       7502.3 |         1501.7 |        1268.7
 ```
 Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed by: 
 * mode (0: write, 1: read, 2: random I/O)
@@ -122,26 +130,20 @@ io.summary()
 # Environment: python/3.9.5
 ...
 
-   Size |   Record |   Thread |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
---------+----------+----------+---------------+--------------+----------------+---------------
-    64m |      64k |        1 |         324.8 |        352.6 |         2151.0 |        1145.9
-    64m |      64k |        2 |        1283.1 |        645.3 |         4498.1 |        2385.4
-    64m |      64k |        4 |        2076.1 |        785.3 |        10233.4 |        5105.2
-    64m |     256K |        1 |         183.7 |       1046.1 |         1021.1 |         700.5
-    64m |     256K |        2 |        1388.8 |       1856.2 |         2461.2 |        1521.5
-    64m |     256K |        4 |        1197.6 |       2872.8 |         4979.3 |        3098.7
-    64m |    1024K |        1 |         697.1 |       1912.1 |          442.4 |         306.8
-    64m |    1024K |        2 |        1424.3 |       3462.0 |          788.0 |         639.5
-    64m |    1024K |        4 |        2138.8 |       6625.2 |         1438.9 |        1249.0
-   256m |      64k |        1 |         624.4 |       3382.2 |         2166.7 |        1167.0
-   256m |      64k |        2 |        1686.4 |       6542.1 |         5059.4 |        2588.7
-   256m |      64k |        4 |        2975.3 |      13515.8 |        10827.9 |        5185.8
-   256m |     256K |        1 |         795.8 |       4312.3 |         1131.3 |         755.7
-   256m |     256K |        2 |        1933.3 |       8316.4 |         2778.3 |        1522.8
-   256m |     256K |        4 |        1832.7 |      16083.4 |         5028.8 |        3370.9
-   256m |    1024K |        1 |         686.2 |       4391.5 |          444.2 |         329.3
-   256m |    1024K |        2 |        1975.5 |       8363.5 |          879.0 |         682.3
-   256m |    1024K |        4 |        2439.1 |      16268.7 |         1501.8 |        1346.6
+   Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
+--------+----------+--------+----------+---------------+--------------+----------------+---------------
+      1 |        1 |    16m |      64k |         346.6 |        328.9 |         2059.6 |        1065.5
+      1 |        2 |    16m |      64k |         597.4 |        638.7 |         5181.2 |        2277.3
+      1 |        4 |    16m |      64k |        1281.0 |       1224.3 |         9784.1 |        4679.1
+      1 |        1 |    16m |     256K |         316.8 |        788.2 |          958.9 |         608.1
+      1 |        2 |    16m |     256K |         708.3 |       1491.8 |         2045.7 |        1167.1
+      1 |        4 |    16m |     256K |        1268.8 |       2734.0 |         4897.6 |        2409.5
+      1 |        1 |    64m |      64k |         671.0 |        341.5 |         2141.7 |        1184.0
+      1 |        2 |    64m |      64k |         971.1 |        671.5 |         4340.8 |        2249.2
+      1 |        4 |    64m |      64k |        2515.7 |       1044.8 |         9950.7 |        5016.4
+      1 |        1 |    64m |     256K |         758.4 |        972.7 |          999.2 |         691.9
+      1 |        2 |    64m |     256K |        1122.6 |       1962.4 |         2112.8 |        1344.1
+      1 |        4 |    64m |     256K |        2665.9 |       3628.1 |         4486.6 |        2855.0
 ```
 
 ## Detail implementations
