@@ -54,9 +54,37 @@ stream.run()
 stream.summary()
 ```
 * At least *prefix* should be set via the constructor. 
-* Other parameters can be overridden via the built-in command-line interface.
 
-### Command-line interface
+| Attribute | Option     | Default        |
+|-----------|------------|:--------------:|
+| size      | --size     | 4000000        |
+| ntimes    | --ntimes   | 100            |
+| thread    | --thread   | number of core |
+| affinity  | --affinity | spread         |
+| prefix    | --prefix   | ./             |
+
+* Parameters can be overridden via the built-in command-line interface.
+* Array size should be at least 4 times the lowest level cache (default is 40000000)
+
+### Examples
+Display help message: 
+```
+test_stream_omp.py -h
+```
+Use default parameters:
+``` 
+test_stream_omp.py 
+```
+Use command-line interface to set parameters:
+```
+test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
+```
+* Set array size of 80000000 
+* Run each kernel 200 times instead of 100 times (default) 
+* Use 16 OpenMP threads 
+* Put thread as close as possible to each other. 
+
+### Help message
 ```
 usage: test_stream_omp.py -t 24 -a spread
 
@@ -71,26 +99,7 @@ Optional arguments:
   -a, --affinity       thread affinit (close|spread)
       --prefix         bin/build/output directory
 ``` 
-* Array size should be at least 4 times the lowest level cache (default is 40000000)
-
-### Examples
-Display help message: 
-```
-test_stream_omp.py -h
-```
-Use default parameters:
-``` 
-test_stream_omp.py 
-```
-Use command-line interface to set parameters:
-* Set array size of 80000000 
-* Run each kernel 200 times instead of 100 times (default) 
-* Use 16 OpenMP threads 
-* Put thread as close as possible to each other. 
-```
-test_stream_omp.py -s 80000000 -n 200 -t 16 -a close
-```
-### Result (Xeon Gold 6230)
+### Test output (Xeon Gold 6230)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -137,7 +146,7 @@ for affinity in ['close', 'spread']:
 stream.summary()
 ```
 
-### Result (Xeon Gold 6230)
+### Scan output (Xeon Gold 6230)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
