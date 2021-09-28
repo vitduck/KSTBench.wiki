@@ -24,10 +24,38 @@ stream.build()
 stream.run()
 stream.summary()
 ```
+### Attributes
+| Attribute | Option     | Default        |
+|-----------|------------|:--------------:|
+| size      | --size     | 4000000        |
+| ntimes    | --ntimes   | 100            |
+| thread    | --thread   | number of core |
+| affinity  | --affinity | spread         |
+| prefix    | --prefix   | ./             |
+
 * At least *prefix* should be set via the constructor. 
 * Other parameters can be overridden via built-in command line interface.
+* Array size should be in power of 2 (default size is 2**25)
+* Supported memory modes include *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 
-### Command-line interface
+
+### Examples
+Display help message: 
+```
+test_stream_cuda.py -h
+```
+Use default parameters:
+``` 
+test_stream_cuda.py 
+```
+Use command-line interface to set parameters:
+```
+test_stream_cuda.py -a sm_35 -n 200
+```
+* Tesla K40 (sm_35)
+* Run each kernel 200 times intead of 100 times (default)
+
+### Help message
 ```
 usage: test_stream_cuda.py -a sm_70
 
@@ -42,25 +70,8 @@ Optional arguments:
   -n, --ntimes        run each kernel n times
       --prefix        bin/build/output directory
 ```
-* Array size should be in power of 2 (default size is 2**25)
-* Supported memory modes include *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 
-### Examples
-Display help message: 
-```
-test_stream_cuda.py -h
-```
-Use default parameters:
-``` 
-test_stream_cuda.py 
-```
-Use command-line interface to set parameters:
-* Tesla K40 (sm_35)
-* Run each kernel 200 times intead of 100 times (default)
-```
-test_stream_cuda.py -a sm_35 -n 200
-```
-### Result (Tesla V100)
+### Test output (Tesla V100)
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
