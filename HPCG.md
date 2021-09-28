@@ -32,16 +32,16 @@ hpcg.summary()
 
 ### Attributes 
 
-| Attribute | Option   | Default                      |
-|-----------|----------|------------------------------|
-| grid      | --grid   | 256 256 256                  |
-| time      | --time   | 60                           |
-| nodes     | --nodes  | ```$SLURM_NNODES```          |
-| ngpus     | --ngpus  | ```nvidia-smi -L \| wc -l``` |
-| ntasks    | --ntasks | ngpus                        |
-| omp       | --omp    | 4                            |
-| sif       | --sif    | Undef                        |
-| prefix    | --prefix | ./                           |
+| Attribute | Option   | Default                       |
+|-----------|----------|-------------------------------|
+| grid      | --grid   | 256 256 256                   |
+| time      | --time   | 60                            |
+| nodes     | --nodes  | ```$SLURM_NNODES```           |
+| ngpus     | --ngpus  | ```nvidia-smi -L \| wc -l```  |
+| ntasks    | --ntasks | ngpus                         |
+| omp       | --omp    | 4                             |
+| sif       | --sif    | hpc-benchmarks_20.10-hpcg.sif |
+| prefix    | --prefix | ./                            |
 
 ### Examples
 Load required modules: 
