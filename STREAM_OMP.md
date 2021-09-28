@@ -56,7 +56,7 @@ stream.summary()
 
 ### Attributes
 | Attribute | Option     | Default        |
-|-----------|------------|:--------------:|
+|-----------|------------|:---------------|
 | size      | --size     | 4000000        |
 | ntimes    | --ntimes   | 100            |
 | thread    | --thread   | number of core |
