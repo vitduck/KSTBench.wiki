@@ -184,25 +184,66 @@ The following scrips demonstrate how to perform parameter scan over:
 * Number of OpenMP threads
 
 ```python
-#!/usr/bin/env python3 
+#!/usr/bin/env python3
 
 from hpl import Hpl
 
 hpl = Hpl(
     prefix    = '../run/HPL',
-    sif       = '../images/hpc-benchmarks_20.10-hpl.sif', 
-    blocksize = [256])
+    sif       = '../images/hpc-benchmarks_20.10-hpl.sif',
+    blocksize = [64, 128, 256])
 
 for nodes in [1, 2]:
-    for ngpus in [1, 2]: 
-        for omp in [1, 2, 4]: 
-            hpl.nodes = nodes
-            hpl.ngpus = ngpus 
-            hpl.omp   = omp 
-            
-            hpl.matrix_size() 
-            hpl.run() 
+    for omp in [1, 2, 4]:
+        hpl.nodes = nodes
+        hpl.omp   = omp
 
-# hpl.summary()
-hpl.summary(sort=1, order='>')
+        hpl.matrix_size()
+        hpl.run()
+
+hpl.summary()
+```
+### Scan output 
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
+...
+   Node |   Ngpu |   Thread |      T/V |      N |   NB |   P |   Q |   Status |   Time(s) |   Perf(Tflops)
+--------+--------+----------+----------+--------+------+-----+-----+----------+-----------+----------------
+      1 |      2 |        1 | WR00C4C4 |  80000 |   64 |   1 |   2 |   PASSED |      40.6 |            8.4
+      1 |      2 |        1 | WR00C4C4 |  80000 |  128 |   1 |   2 |   PASSED |      39.6 |            8.6
+      1 |      2 |        1 | WR00C4C4 |  80000 |  256 |   1 |   2 |   PASSED |      46.8 |            7.3
+      1 |      2 |        2 | WR00C4C4 |  80000 |   64 |   1 |   2 |   PASSED |      38.0 |            9.0
+      1 |      2 |        2 | WR00C4C4 |  80000 |  128 |   1 |   2 |   PASSED |      34.4 |            9.9
+      1 |      2 |        2 | WR00C4C4 |  80000 |  256 |   1 |   2 |   PASSED |      35.8 |            9.5
+      1 |      2 |        4 | WR00C4C4 |  80000 |   64 |   1 |   2 |   PASSED |      37.1 |            9.2
+      1 |      2 |        4 | WR00C4C4 |  80000 |  128 |   1 |   2 |   PASSED |      32.7 |           10.4
+      1 |      2 |        4 | WR00C4C4 |  80000 |  256 |   1 |   2 |   PASSED |      32.5 |           10.5
+      2 |      2 |        1 | WR00C4C4 | 120000 |   64 |   1 |   4 |   PASSED |      76.8 |           15.0
+      2 |      2 |        1 | WR00C4C4 | 120000 |  128 |   1 |   4 |   PASSED |      80.3 |           14.3
+      2 |      2 |        1 | WR00C4C4 | 120000 |  256 |   1 |   4 |   PASSED |      99.3 |           11.6
+      2 |      2 |        1 | WR00C4C4 | 120000 |   64 |   2 |   2 |   PASSED |      63.6 |           18.1
+      2 |      2 |        1 | WR00C4C4 | 120000 |  128 |   2 |   2 |   PASSED |      54.8 |           21.0
+      2 |      2 |        1 | WR00C4C4 | 120000 |  256 |   2 |   2 |   PASSED |      62.1 |           18.5
+      2 |      2 |        2 | WR00C4C4 | 120000 |   64 |   1 |   4 |   PASSED |      69.2 |           16.6
+      2 |      2 |        2 | WR00C4C4 | 120000 |  128 |   1 |   4 |   PASSED |      64.7 |           17.8
+      2 |      2 |        2 | WR00C4C4 | 120000 |  256 |   1 |   4 |   PASSED |      72.4 |           15.9
+      2 |      2 |        2 | WR00C4C4 | 120000 |   64 |   2 |   2 |   PASSED |      62.4 |           18.4
+      2 |      2 |        2 | WR00C4C4 | 120000 |  128 |   2 |   2 |   PASSED |      52.2 |           22.1
+      2 |      2 |        2 | WR00C4C4 | 120000 |  256 |   2 |   2 |   PASSED |      51.9 |           22.2
+      2 |      2 |        4 | WR00C4C4 | 120000 |   64 |   1 |   4 |   PASSED |      66.8 |           17.2
+      2 |      2 |        4 | WR00C4C4 | 120000 |  128 |   1 |   4 |   PASSED |      60.1 |           19.1
+      2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   1 |   4 |   PASSED |      61.9 |           18.6
+      2 |      2 |        4 | WR00C4C4 | 120000 |   64 |   2 |   2 |   PASSED |      62.1 |           18.5
+      2 |      2 |        4 | WR00C4C4 | 120000 |  128 |   2 |   2 |   PASSED |      51.6 |           22.3
+      2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   2 |   2 |   PASSED |      50.2 |           22.9
 ```
