@@ -83,9 +83,9 @@ Optional arguments:
       1 |        4 |    64M |       1M |        2551.5 |       7300.2 |         1663.0 |        1194.9
 ```
 Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed by: 
-* mode (0: write, 1: read, 2: random I/O)
-* node number 
-* thread number
+* test mode (0: write, 1: read, 2: random I/O)
+* number of node 
+* number of thread 
 * file size 
 * record size    
 
