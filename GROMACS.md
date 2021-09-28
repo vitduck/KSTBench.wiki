@@ -135,4 +135,4 @@ for nodes in [1, 2]:
 
 gmx.summary()
 ```
-* We make sure that ntask * omp <= #CPU
+* We make sure that combination of MPI tasks and OpenMP thread does not exeed host's physical cores
