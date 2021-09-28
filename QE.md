@@ -40,29 +40,24 @@ qe.build()
 qe.run()
 qe.summary()
 ```
-* At least prefix should be set via the constructor.
-* Other parameters can be overridden via the built-in command-line interface.
+### Attributes 
 
-### Command-line interface 
-```
-usage: test_qe.py -i Si.in --sif QE-6.7.sif
+| Attribute | Option   | Default                      |
+|-----------|----------|------------------------------|
+| input     | --input  | 'Ausurf_112.in'              |
+| npool     | --npool  | 1                            |
+| nimage    | --nimage | 1                            |
+| neb       | --neb    | False                        |
+| nodes     | --nodes  | ```$SLURM_NNODES```          |
+| ngpus     | --ngpus  | ```nvidia-smi -L \| wc -l``` |
+| ntasks    | --ntasks | ngpus                        |
+| omp       | --omp    | 4                            |
+| sif       | --sif    | Undef                        |
+| prefix    | --prefix | ./                           |
 
-QE Benchmark
+* Parameters can be overridden via the built-in command-line interface.
 
-Optional arguments:
-  -h, --help           show this help message and exit
-  -v, --version        show program's version number and exit
-  -i, --input          input file
-      --npool          k-points parallelization
-      --nimage         image parallelization
-      --neb            nudge elastic band calculation
-      --nodes          number of node
-      --ngpus          number of gpus per node
-      --ntasks         number of mpi tasks per node
-      --omp            number of openmp thread
-      --sif            singulariy image
-      --prefix         bin/build/output directory
-```
+
 ### Examples 
 Load required modules (source build):
 ```
@@ -95,6 +90,27 @@ test_qe.py --input ../input/QE/Si_neb.in --neb --nimage 2
 Use QE singularity image from NGC:
 ```
 test_qe.py --sif ../images/QE/QE-6.7.sif
+```
+
+### Help message
+```
+usage: test_qe.py -i Si.in --sif QE-6.7.sif
+
+QE Benchmark
+
+Optional arguments:
+  -h, --help           show this help message and exit
+  -v, --version        show program's version number and exit
+  -i, --input          input file
+      --npool          k-points parallelization
+      --nimage         image parallelization
+      --neb            nudge elastic band calculation
+      --nodes          number of node
+      --ngpus          number of gpus per node
+      --ntasks         number of mpi tasks per node
+      --omp            number of openmp thread
+      --sif            singulariy image
+      --prefix         bin/build/output directory
 ```
 ### Test output (source build)
 ```bash
