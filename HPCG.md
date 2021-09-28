@@ -85,6 +85,31 @@ Optional arugments:
       --sif            path of singularity images
       --prefix         bin/build/output dir
 ```
+### Test output 
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4 python/3.9.5
+# Output: ../run/HPCG/output/20210928_19:49:31/HPCG-n2-g2-t4-256x256x256.out
+
+   Node |   Ngpu |   Thread |   Mpi |        Grid |   Time(s) |   SpMV(GFlops) |   SymGS(GFlops) |   Total(GFlops) |   Final(GFlops)
+--------+--------+----------+-------+-------------+-----------+----------------+-----------------+-----------------+-----------------
+      2 |      2 |        4 | 2x2x1 | 256x256x256 |      62.0 |          445.3 |           640.3 |           587.7 |           557.2
+
+SpMV:  sparse matrix-vector multiplication
+SymGS: symmetric Gauss-Seidel method
+Total: total performance
+Final: total performance including initialization overhead
+```
+
 ### Scan script
 The following scrips demonstrate how to perform parameter scan over:
 * number of nodes 
