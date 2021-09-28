@@ -38,10 +38,19 @@ Display help mesage:
 ```
 test_hpcg.py -h
 ```
-Use default parameters 
+Use default parameters: 
 ```
 test_hpcg.py 
 ```
+Use command-line interface to set parameters:
+```
+test_hpcg.py -g 128 -t 3600 --nodes 2 --ngpus 2 --omp 4
+```
+* 128x128x128 grid 
+* 3600(s) runtime 
+* 2 nodes 
+* 2 GPUS 
+* 4 OpenMP threads 
 ### Help message
 ```
 usage: test_hpcg.py -g 256 256 256 -t 60 --omp 8 --sif hpc-benchmarks_20.10-hpcg.sif
