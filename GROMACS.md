@@ -13,7 +13,7 @@ cmake ..                    \
 ```
 ## Using GROMACS class 
 ### Test script 
-A simple test_qe.py can be implemented as following
+A simple ```test_qe.py``` can be implemented as following
 ```python
 #!/usr/bin/env python3
 
