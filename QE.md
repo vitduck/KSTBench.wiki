@@ -248,5 +248,3 @@ We skips the case in which number of tasks is less than number of GPUs per node.
 QE-GPU has the following performance characteristics:
 * Best performance is obtained when assigning one MPI process per GPU. 
 * Performance gain from OpenMP threading is rather minimal.   
-
-### CPU-GPU Affinity
