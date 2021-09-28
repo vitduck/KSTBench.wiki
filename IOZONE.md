@@ -84,9 +84,10 @@ Optional arguments:
 ```
 Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed by: 
 * mode (0: write, 1: read, 2: random I/O)
+* node number 
+* thread number
 * file size 
 * record size    
-* total number of thread  
 
 Here, the read bandwidth is unsually high as expected due to cache effect. 
 
