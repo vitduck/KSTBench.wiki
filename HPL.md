@@ -106,7 +106,31 @@ Use HPL-AI:
 ```
 test_hpl.py --ai 
 ```
+### Help message 
+```
+usage: test_hpl.py -s 40000 -b 256 --omp 4 --sif hpc-benchmarks_20.10-hpl.sif
 
+HPL Benchmark
+
+optional arugments:
+  -h, --help             show this help message and exit
+  -v, --version          show program's version number and exit
+  -s, --size             list of problem size
+  -b, --blocksize        list of block size
+      --pmap             MPI processes mapping
+      --threshold        Validation threshold
+      --pfact            list of PFACT variants
+      --nbmin            list of NBMIN
+      --ndiv             list of NDIV
+      --rfact            list of RFACT variants
+      --broadcast        MPI broadcasting algorithms
+      --ai               using hpl-ai
+      --nodes            number of nodes
+      --ngpus            number of gpus per node
+      --omp              number of omp threads
+      --sif              path of singularity images
+      --prefix           output directory
+```
 ### Test output (HPL)
 ```
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
@@ -153,31 +177,6 @@ Perf_IRS: mixed-precision performance (Iteractive Residual Solver)
 ```
 Note that the (1x4) grid does not converged (FAILED)
 
-### Help message 
-```
-usage: test_hpl.py -s 40000 -b 256 --omp 4 --sif hpc-benchmarks_20.10-hpl.sif
-
-HPL Benchmark
-
-optional arugments:
-  -h, --help             show this help message and exit
-  -v, --version          show program's version number and exit
-  -s, --size             list of problem size
-  -b, --blocksize        list of block size
-      --pmap             MPI processes mapping
-      --threshold        Validation threshold
-      --pfact            list of PFACT variants
-      --nbmin            list of NBMIN
-      --ndiv             list of NDIV
-      --rfact            list of RFACT variants
-      --broadcast        MPI broadcasting algorithms
-      --ai               using hpl-ai
-      --nodes            number of nodes
-      --ngpus            number of gpus per node
-      --omp              number of omp threads
-      --sif              path of singularity images
-      --prefix           output directory
-```
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over: 
 * Number of nodes 
