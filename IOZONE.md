@@ -19,26 +19,9 @@ iozone.build()
 iozone.run() 
 iozone.summary()
 ```
-* At least prefix should be set via the constructor.
-* Other parameters can be overridden via the built-in command-line interface.
 
-### Command-line interface 
-```
-usage: test_iozone.py -s 1G -r 1M -t 8
+* Parameters can be overridden via the built-in command-line interface.
 
-IOZONE Benchmark
-
-Optional arguments:
-  -h, --help                  show this help message and exit
-  -v, --version               show program's version number and exit
-  -s, --size                  file size/thread (default: 16m)
-  -r, --record                record size (default: 64k)
-  -t, --thread_per_host       number of threads/host (default: 4)
-      --prefix                bin/build/output directory
-```
-* Default file size is 64 MB per thread 
-* Default record size 1 MB which is a standard for LustreFS/BeeGFS 
-* Default number of thread per client is 4
 
 ### Examples
 Display help message: 
@@ -56,7 +39,21 @@ Use command-line interface to set parameters:
 ```
 test_iozone.py -s 1G -r 4M -t 8
 ```
-### Result 
+### Help message
+```
+usage: test_iozone.py -s 1G -r 1M -t 8
+
+IOZONE Benchmark
+
+Optional arguments:
+  -h, --help                  show this help message and exit
+  -v, --version               show program's version number and exit
+  -s, --size                  file size/thread (default: 16m)
+  -r, --record                record size (default: 64k)
+  -t, --thread_per_host       number of threads/host (default: 4)
+      --prefix                bin/build/output directory
+```
+### Output
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -113,7 +110,7 @@ for size in ['64m', '256m']:
 io.summary()
 ```
 
-### Result 
+### Scan output
 ```
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
