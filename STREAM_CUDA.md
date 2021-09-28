@@ -26,7 +26,7 @@ stream.summary()
 ```
 ### Attributes
 | Attribute | Option     | Default        |
-|-----------|------------|:--------------:|
+|-----------|------------|:---------------|
 | arch      | --arch     | sm_70          |
 | mem       | --mem      | DEFAULT        |
 | size      | --size     | 2**25          |
