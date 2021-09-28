@@ -11,7 +11,7 @@
 
 ## Using *StreamCuda* class
 ### Test script
-A simple *test_stream_cuda.py* can be implemented as following
+A simple ```test_stream_cuda.py``` can be implemented as following
 ```python
 #!/usr/bin/env python3
 
