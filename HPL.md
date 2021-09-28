@@ -63,16 +63,27 @@ module load python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/
 ```
 Display help mesage: 
 ```
-test_hpcg.py -h
+test_hpl.py -h
 ```
 Use default parameters: 
 ```
-test_hpcg.py 
+test_hpl.py 
 ```
 Use command-line interface to set parameters:
 ```
-test_hpcg.py -g 128 -t 3600 --nodes 2 --ngpus 2 --omp 4
+test_hpl.py -s 40000 60000 80000 -b 64 128 256 --nodes 2 --ngpus 2 --omp 4
 ```
+* 3 matrix sizes of 40000, 60000 and 80000
+* 3 block sizes of 64, 128 and 256
+* 2 nodes 
+* 2 GPUs per node 
+* 4 OpenMP threads  
+
+Use HPL-AI:
+```
+test_hpl.py --ai 
+```
+
 ### Test output 
 ### Help message 
 ```
