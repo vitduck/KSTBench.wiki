@@ -56,7 +56,23 @@ hpl.run()
 hpl.summary() 
 #hpl.summary(sort=1, order='>')
 ```
-
+### Examples
+Load required modules: 
+```
+module load python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
+```
+Display help mesage: 
+```
+test_hpcg.py -h
+```
+Use default parameters: 
+```
+test_hpcg.py 
+```
+Use command-line interface to set parameters:
+```
+test_hpcg.py -g 128 -t 3600 --nodes 2 --ngpus 2 --omp 4
+```
 ### Test output 
 ### Help message 
 ```
