@@ -180,17 +180,13 @@ qe = Qe(
 qe.build()
 
 for nodes in [1, 2]:
-    for ngpus in [1, 2]:
-        for ntasks in [1, 2, 4]:
-            if ntasks < ngpus:
-                continue
-            for omp in [1, 2, 4]:
-                qe.nodes  = nodes
-                qe.ngpus  = ngpus
-                qe.ntasks = ntasks
-                qe.omp    = omp
-
-                qe.run()
+    for ntasks in [2, 4]:
+        for omp in [1, 2, 4]:
+            qe.nodes  = nodes
+            qe.ntasks = ntasks
+            qe.omp    = omp
+            
+            qe.run()
 
 #  qe.summary()
 qe.summary(sort=1, order='<')
@@ -221,30 +217,12 @@ We skips the case in which number of tasks is less than number of GPUs per node.
       2 |      2 |       4 |        2 |       1 |        1 |     204.0
       2 |      2 |       2 |        1 |       1 |        1 |     207.2
       2 |      2 |       4 |        1 |       1 |        1 |     207.7
-      2 |      1 |       1 |        1 |       1 |        1 |     254.8
-      2 |      1 |       1 |        2 |       1 |        1 |     259.2
-      2 |      1 |       2 |        4 |       1 |        1 |     260.1
-      2 |      1 |       2 |        2 |       1 |        1 |     264.4
-      2 |      1 |       4 |        4 |       1 |        1 |     266.7
-      2 |      1 |       4 |        2 |       1 |        1 |     272.6
-      2 |      1 |       2 |        1 |       1 |        1 |     272.7
-      2 |      1 |       1 |        4 |       1 |        1 |     274.5
-      2 |      1 |       4 |        1 |       1 |        1 |     275.8
       1 |      2 |       4 |        4 |       1 |        1 |     354.1
       1 |      2 |       4 |        2 |       1 |        1 |     360.0
       1 |      2 |       2 |        1 |       1 |        1 |     360.5
       1 |      2 |       2 |        2 |       1 |        1 |     364.2
       1 |      2 |       4 |        1 |       1 |        1 |     367.0
       1 |      2 |       2 |        4 |       1 |        1 |     380.5
-      1 |      1 |       1 |        1 |       1 |        1 |     412.6
-      1 |      1 |       1 |        2 |       1 |        1 |     413.6
-      1 |      1 |       1 |        4 |       1 |        1 |     416.0
-      1 |      1 |       2 |        1 |       1 |        1 |     461.3
-      1 |      1 |       2 |        2 |       1 |        1 |     465.1
-      1 |      1 |       4 |        2 |       1 |        1 |     468.4
-      1 |      1 |       4 |        4 |       1 |        1 |     468.9
-      1 |      1 |       4 |        1 |       1 |        1 |     476.1
-      1 |      1 |       2 |        4 |       1 |        1 |     481.6
 ```
 QE-GPU has the following performance characteristics:
 * Best performance is obtained when assigning one MPI process per GPU. 
