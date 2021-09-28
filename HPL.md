@@ -42,7 +42,7 @@ This input file is automatically generated for 4 Tesla V100s
 
 ## Using HPL class
 ### Test script 
-A simple test_hpl.py can be implemented as following
+A simple ```test_hpl.py``` can be implemented as following
 ```python
 #!/usr/bin/env python3 
 
