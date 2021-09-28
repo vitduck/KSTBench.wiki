@@ -74,13 +74,32 @@ Optional arguments:
 Note that the read bandwidth is unusually high due to cache effect. 
 
 ### Parameter scan script 
-The following scrips demonstrate how to implement parameter scan over 
-* file size
+The following scrips demonstrate how to implement parameter scan over:  
+* nuber of nodes
 * record size 
-* number of thread thread per client
+* number of thread thread per node
 
 ```python
+#!/usr/bin/env python3
 
+from iozone import Iozone
+
+io = Iozone(
+    prefix = '../run/IOZONE',
+    size   = '1G')
+
+io.build()
+
+for nodes in [1, 2]:
+    for record in ['64k', '256K']:
+        for thread in [1, 2, 4]:
+            io.nodes  = nodes
+            io.record = record
+            io.thread = thread
+
+            io.run()
+
+io.summary()
 ```
 
 ### Scan output
@@ -94,21 +113,20 @@ The following scrips demonstrate how to implement parameter scan over
 
 # Environment: python/3.9.5
 ...
-
   Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
 --------+----------+--------+----------+---------------+--------------+----------------+---------------
-      1 |        1 |    16m |      64k |         328.3 |        324.6 |         2023.8 |        1097.7
-      1 |        2 |    16m |      64k |         642.3 |        619.2 |         4348.4 |        1963.0
-      1 |        4 |    16m |      64k |        1362.9 |       1202.8 |         9579.4 |        4552.0
-      1 |        1 |    16m |     256K |         326.8 |        751.2 |         1038.9 |         633.9
-      1 |        2 |    16m |     256K |         685.0 |       1382.5 |         1938.1 |        1199.2
-      1 |        4 |    16m |     256K |        1256.0 |       2765.3 |         4429.6 |        2357.3
-      1 |        1 |    64m |      64k |         684.3 |        326.4 |         2010.5 |        1146.2
-      1 |        2 |    64m |      64k |        1273.3 |        663.8 |         4404.3 |        2501.5
-      1 |        4 |    64m |      64k |        2442.0 |        665.5 |         9847.4 |        4571.0
-      1 |        1 |    64m |     256K |         693.0 |        935.9 |         1028.5 |         716.6
-      1 |        2 |    64m |     256K |        1472.2 |       1931.5 |         2139.2 |        1431.2
-      1 |        4 |    64m |     256K |        2653.8 |       3317.1 |         4765.2 |        2695.0
+      1 |        1 |     1G |      64k |        1710.0 |       6817.2 |         4240.8 |        2363.1
+      1 |        2 |     1G |      64k |        3011.7 |      12714.2 |         9259.5 |        4656.6
+      1 |        4 |     1G |      64k |        5337.4 |      11788.7 |        19827.3 |        8791.9
+      1 |        1 |     1G |     256K |        1891.1 |       6334.4 |         2315.1 |        1384.2
+      1 |        2 |     1G |     256K |        3068.8 |       9862.6 |         4899.3 |        2672.9
+      1 |        4 |     1G |     256K |        5632.7 |      10749.1 |        10560.8 |        5287.9
+      2 |        1 |     1G |      64k |        1841.4 |       7364.5 |         4197.0 |        2322.6
+      2 |        2 |     1G |      64k |        2957.9 |      12211.8 |         9486.2 |        4640.6
+      2 |        4 |     1G |      64k |        5339.7 |      13427.0 |        19709.2 |        8799.4
+      2 |        1 |     1G |     256K |        1866.9 |       4907.2 |         2191.4 |        1365.6
+      2 |        2 |     1G |     256K |        3064.4 |      10499.6 |         4943.9 |        2696.2
+      2 |        4 |     1G |     256K |        5006.0 |      11312.5 |        10628.9 |        5314.3
 ```
 
 ## Detail implementations
