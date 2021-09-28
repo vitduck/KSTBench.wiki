@@ -72,15 +72,15 @@ Optional arguments:
 
 # Environment: python/3.9.5
 # Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210928_13:22:29/iozone-i0-n1-t4-s64m-r1m.out
+# Output: ../run/IOZONE/output/20210928_13:25:48/iozone-i0-n1-t4-s64M-r1M.out
 # Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210928_13:22:29/iozone-i1-n1-t4-s64m-r1m.out
+# Output: ../run/IOZONE/output/20210928_13:25:48/iozone-i1-n1-t4-s64M-r1M.out
 # Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210928_13:22:29/iozone-i2-n1-t4-s64m-r1m.out
+# Output: ../run/IOZONE/output/20210928_13:25:48/iozone-i2-n1-t4-s64M-r1M.out
 
    Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
 --------+----------+--------+----------+---------------+--------------+----------------+---------------
-      1 |        4 |    64m |       1m |        2687.6 |       7502.3 |         1501.7 |        1268.7
+      1 |        4 |    64M |       1M |        2551.5 |       7300.2 |         1663.0 |        1194.9
 ```
 Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed by: 
 * mode (0: write, 1: read, 2: random I/O)
@@ -95,22 +95,22 @@ The following scrips demonstrate how to implement parameter scan over
 * file size
 * record size 
 * number of thread thread per client
+
 ```python
 #!/usr/bin/env python3
 
 from iozone import Iozone
 
 io = Iozone(
-    prefix          = '../run/IOZONE',
-    thread_per_host = 4)
+    prefix = '../run/IOZONE')
 
 io.build()
 
-for size in ['64m', '256m']:
-    for record in ['64k', '256K', '1024K']:
+for size in ['16m', '64m']:
+    for record in ['64k', '256K']: 
         for thread in [1, 2, 4]:
             io.size   = size
-            io.record = record
+            io.record = record 
             io.thread = thread
 
             io.run()
@@ -130,20 +130,20 @@ io.summary()
 # Environment: python/3.9.5
 ...
 
-   Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
+  Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
 --------+----------+--------+----------+---------------+--------------+----------------+---------------
-      1 |        1 |    16m |      64k |         346.6 |        328.9 |         2059.6 |        1065.5
-      1 |        2 |    16m |      64k |         597.4 |        638.7 |         5181.2 |        2277.3
-      1 |        4 |    16m |      64k |        1281.0 |       1224.3 |         9784.1 |        4679.1
-      1 |        1 |    16m |     256K |         316.8 |        788.2 |          958.9 |         608.1
-      1 |        2 |    16m |     256K |         708.3 |       1491.8 |         2045.7 |        1167.1
-      1 |        4 |    16m |     256K |        1268.8 |       2734.0 |         4897.6 |        2409.5
-      1 |        1 |    64m |      64k |         671.0 |        341.5 |         2141.7 |        1184.0
-      1 |        2 |    64m |      64k |         971.1 |        671.5 |         4340.8 |        2249.2
-      1 |        4 |    64m |      64k |        2515.7 |       1044.8 |         9950.7 |        5016.4
-      1 |        1 |    64m |     256K |         758.4 |        972.7 |          999.2 |         691.9
-      1 |        2 |    64m |     256K |        1122.6 |       1962.4 |         2112.8 |        1344.1
-      1 |        4 |    64m |     256K |        2665.9 |       3628.1 |         4486.6 |        2855.0
+      1 |        1 |    16m |      64k |         328.3 |        324.6 |         2023.8 |        1097.7
+      1 |        2 |    16m |      64k |         642.3 |        619.2 |         4348.4 |        1963.0
+      1 |        4 |    16m |      64k |        1362.9 |       1202.8 |         9579.4 |        4552.0
+      1 |        1 |    16m |     256K |         326.8 |        751.2 |         1038.9 |         633.9
+      1 |        2 |    16m |     256K |         685.0 |       1382.5 |         1938.1 |        1199.2
+      1 |        4 |    16m |     256K |        1256.0 |       2765.3 |         4429.6 |        2357.3
+      1 |        1 |    64m |      64k |         684.3 |        326.4 |         2010.5 |        1146.2
+      1 |        2 |    64m |      64k |        1273.3 |        663.8 |         4404.3 |        2501.5
+      1 |        4 |    64m |      64k |        2442.0 |        665.5 |         9847.4 |        4571.0
+      1 |        1 |    64m |     256K |         693.0 |        935.9 |         1028.5 |         716.6
+      1 |        2 |    64m |     256K |        1472.2 |       1931.5 |         2139.2 |        1431.2
+      1 |        4 |    64m |     256K |        2653.8 |       3317.1 |         4765.2 |        2695.0
 ```
 
 ## Detail implementations
