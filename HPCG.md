@@ -142,6 +142,19 @@ hpcg.summary(sort=1, order='>')
 ```
 ### Scan output 
 ```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
+...
+
    Node |   Ngpu |   Thread |   Mpi |        Grid |   Time(s) |   SpMV(GFlops) |   SymGS(GFlops) |   Total(GFlops) |   Final(GFlops)
 --------+--------+----------+-------+-------------+-----------+----------------+-----------------+-----------------+-----------------
       1 |      2 |        1 | 2x1x1 |    64x64x64 |      57.8 |          169.4 |           133.3 |           131.0 |           125.1
@@ -162,4 +175,9 @@ hpcg.summary(sort=1, order='>')
       2 |      2 |        4 | 2x2x1 |    64x64x64 |      58.4 |          332.4 |           255.8 |           251.8 |           235.7
       2 |      2 |        4 | 2x2x1 | 128x128x128 |      60.3 |          443.7 |           552.6 |           516.3 |           496.2
       2 |      2 |        4 | 2x2x1 | 256x256x256 |      62.0 |          445.3 |           640.1 |           587.7 |           556.9
+
+SpMV:  sparse matrix-vector multiplication
+SymGS: symmetric Gauss-Seidel method
+Total: total performance
+Final: total performance including initialization overhead
  ```
