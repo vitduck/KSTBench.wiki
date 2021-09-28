@@ -67,6 +67,10 @@ stream.summary()
 * ```size``` should be at least 4 times the lowest level cache (default is 40000000)
 
 ### Examples
+Load required modules: 
+```
+module load python/3.9.5 intel/18.0.2
+```
 Display help message: 
 ```
 test_stream_omp.py -h
