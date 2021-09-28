@@ -74,7 +74,7 @@ hpl.summary()
 | ngpus     | --ngpus     | ```nvidia-smi -L \| wc -l``` |
 | ntasks    | --ntasks    | ngpus                        |
 | omp       | --omp       | 4                            |
-| sif       | --sif       | Undef                        |
+| sif       | --sif       | hpc-benchmarks_20.10-hpl.sif |
 | prefix    | --prefix    | ./                           |
 
 ### Examples
