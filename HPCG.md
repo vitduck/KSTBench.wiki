@@ -28,9 +28,10 @@ hpcg = Hpcg(
 hpcg.run() 
 hpcg.summary()
 #hpl.summary(sort=1, order='>')
+```
 
 ### Attributes 
-```
+
 | Attribute | Option   | Default                      |
 |-----------|----------|------------------------------|
 | grid      | --grid   | 256 256 256                  |
@@ -41,8 +42,7 @@ hpcg.summary()
 | omp       | --omp    | 4                            |
 | sif       | --sif    | Undef                        |
 | prefix    | --prefix | ./                           |
-```
-```
+
 ### Examples
 Load required modules: 
 ```
@@ -65,6 +65,7 @@ test_hpcg.py -g 128 128 128 -t 1800 --nodes 1 --ngpus 4 --omp 8
 * 1 nodes 
 * 4 GPUS 
 * 8 OpenMP threads 
+
 ### Help message
 ```
 usage: test_hpcg.py -g 256 256 256 -t 60 --omp 8 --sif hpc-benchmarks_20.10-hpcg.sif
