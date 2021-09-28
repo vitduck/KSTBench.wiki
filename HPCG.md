@@ -118,7 +118,7 @@ The following scrips demonstrate how to perform parameter scan over:
 * number of OpenMP threads 
 
 ```python
-#!/usr/bin/env python3 
+#!/usr/bin/env python3
 
 from hpcg import Hpcg
 
@@ -127,21 +127,18 @@ hpcg = Hpcg(
     sif    = '../images/hpc-benchmarks_20.10-hpcg.sif')
 
 for nodes in [1, 2]:
-    for ngpus in [1, 2]: 
-        for omp in [1, 2, 4]: 
-            for grid in [64, 128, 256]: 
-                hpcg.nodes = nodes
-                hpcg.ngpus = ngpus
-                hpcg.omp   = omp
-                hpcg.grid  = [grid, grid, grid]
-                
-                hpcg.run() 
+    for omp in [1, 2, 4]:
+        for grid in [64, 128, 256]:
+            hpcg.nodes = nodes
+            hpcg.omp   = omp
+            hpcg.grid  = [grid, grid, grid]
+
+            hpcg.run()
 
 # hpcg.summary()
-hpcg.summary(sort=1, order='>')
 ```
 ### Scan output 
-```
+```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
 # Threads: 1
