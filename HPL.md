@@ -180,8 +180,12 @@ Note that the (1x4) grid does not converged (FAILED)
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over: 
 * Number of nodes 
-* Number of GPUS per node 
 * Number of OpenMP threads
+* Block size of 64, 128 and 256
+
+The ```matrix_size()``` method automatically sets matrix size to 90% of total memory. 
+* 2 x V100: size =  800000 
+* 4 x V100: size = 1200000
 
 ```python
 #!/usr/bin/env python3
@@ -197,8 +201,8 @@ for nodes in [1, 2]:
     for omp in [1, 2, 4]:
         hpl.nodes = nodes
         hpl.omp   = omp
-
-        hpl.matrix_size()
+        
+        hpl.matrix_size()   
         hpl.run()
 
 hpl.summary()
@@ -217,6 +221,7 @@ hpl.summary()
 
 # Environment: python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
 ...
+
    Node |   Ngpu |   Thread |      T/V |      N |   NB |   P |   Q |   Status |   Time(s) |   Perf(Tflops)
 --------+--------+----------+----------+--------+------+-----+-----+----------+-----------+----------------
       1 |      2 |        1 | WR00C4C4 |  80000 |   64 |   1 |   2 |   PASSED |      40.6 |            8.4
