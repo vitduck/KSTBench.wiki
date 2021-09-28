@@ -107,7 +107,52 @@ Use HPL-AI:
 test_hpl.py --ai 
 ```
 
-### Test output 
+### Test output (HPL)
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4 python/3.9.5
+# Output: ../run/HPL/output/20210928_19:32:33/HPL-n2-g2-t4.out
+
+   Node |   Ngpu |   Thread |      T/V |      N |   NB |   P |   Q |   Status |   Time(s) |   Perf(Tflops)
+--------+--------+----------+----------+--------+------+-----+-----+----------+-----------+----------------
+      2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   1 |   4 |   PASSED |      62.2 |           18.5
+      2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   2 |   2 |   PASSED |      50.3 |           22.9
+```
+
+### Test output (HPL-AI)
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4 python/3.9.5
+# Output: ../run/HPL/output/20210928_19:41:06/HPL-n2-g2-t4.out
+
+   Node |   Ngpu |   Thread |      T/V |      N |   NB |   P |   Q |   Status |   Time(s) |   Perf(Tflops) |   Perf_IRS(Tflops)
+--------+--------+----------+----------+--------+------+-----+-----+----------+-----------+----------------+--------------------
+      2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   1 |   4 |   FAILED |      19.3 |           59.6 |               39.3
+      2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   2 |   2 |   PASSED |      12.9 |           89.5 |               71.5
+
+Perf:     half-precision performance
+Perf_IRS: mixed-precision performance (Iteractive Residual Solver)
+```
+Note that the (1x4) grid does not converged (FAILED)
+
 ### Help message 
 ```
 usage: test_hpl.py -s 40000 -b 256 --omp 4 --sif hpc-benchmarks_20.10-hpl.sif
