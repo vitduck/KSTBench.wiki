@@ -92,9 +92,9 @@ test_ior.py -b 64M -t 4M -s 16 --nodes 2 --ntasks 16
 ```
 The output file name, for example *ior-n2-p8-t1M-b16M-s16* is indexed by: 
 * number of node 
-* number of MPI tasks per node 
+* number of MPI tasks per node  
 * transfer size 
-* blocksize 
+* block size 
 * segment count per file
 
 ### Parameter scan script 
