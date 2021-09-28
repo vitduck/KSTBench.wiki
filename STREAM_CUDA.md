@@ -27,17 +27,15 @@ stream.summary()
 ### Attributes
 | Attribute | Option     | Default        |
 |-----------|------------|:--------------:|
-| size      | --size     | 4000000        |
+| arch      | --arch     | sm_70          |
+| mem       | --mem      | DEFAULT        |
+| size      | --size     | 2**25          |
 | ntimes    | --ntimes   | 100            |
-| thread    | --thread   | number of core |
-| affinity  | --affinity | spread         |
 | prefix    | --prefix   | ./             |
 
-* At least *prefix* should be set via the constructor. 
-* Other parameters can be overridden via built-in command line interface.
-* Array size should be in power of 2 (default size is 2**25)
-* Supported memory modes include *DEFAULT*, *MANAGED*, and *PAGEFAULT*
-
+* Parameters can be overridden via built-in command line interface.
+* ```size``` should be in power of 2, for example 2**25
+* Supported ```mem``` values *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 
 ### Examples
 Display help message: 
