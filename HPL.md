@@ -77,6 +77,8 @@ hpl.summary()
 | sif       | --sif       | hpc-benchmarks_20.10-hpl.sif |
 | prefix    | --prefix    | ./                           |
 
+* Parameters can be overridden via the built-in command-line interface.
+
 ### Examples
 Load required modules: 
 ```
