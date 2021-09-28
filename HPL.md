@@ -34,3 +34,81 @@ file                 device out (6=stdout,7=stderr,file)
 1                    qquilibration (0=no,1=yes)
 8                    memory alignment in double (> 0)
 ```
+This input file is automatically generated for 4 Tesla V100s 
+* Matrix size of 120000 corresponds to 90% total memory 
+* Block size of 256 is a good starting point 
+* MPI grids includes (1x4) and (2x2). Uniform grid offers better performance 
+* For very large number of GPUS, tunnig BCAST may be beneficial
+
+## Using HPL class
+### Test script 
+A simple test_hpl.py can be implemented as following
+```python
+#!/usr/bin/env python3 
+
+from hpl import Hpl
+
+hpl = Hpl(
+    prefix = '../run/HPL',
+    sif    = '../images/hpc-benchmarks_20.10-hpl.sif')
+
+hpl.run() 
+hpl.summary() 
+#hpl.summary(sort=1, order='>')
+```
+
+### Test output 
+### Help message 
+```
+usage: test_hpl.py -s 40000 -b 256 --omp 4 --sif hpc-benchmarks_20.10-hpl.sif
+
+HPL Benchmark
+
+optional arugments:
+  -h, --help             show this help message and exit
+  -v, --version          show program's version number and exit
+  -s, --size             list of problem size
+  -b, --blocksize        list of block size
+      --pmap             MPI processes mapping
+      --threshold        Validation threshold
+      --pfact            list of PFACT variants
+      --nbmin            list of NBMIN
+      --ndiv             list of NDIV
+      --rfact            list of RFACT variants
+      --broadcast        MPI broadcasting algorithms
+      --ai               using hpl-ai
+      --nodes            number of nodes
+      --ngpus            number of gpus per node
+      --omp              number of omp threads
+      --sif              path of singularity images
+      --prefix           output directory
+```
+### Scan script 
+The following scrips demonstrate how to perform parameter scan over: 
+* Number of nodes 
+* Number of GPUS per node 
+* Number of OpenMP threads
+
+```python
+#!/usr/bin/env python3 
+
+from hpl import Hpl
+
+hpl = Hpl(
+    prefix    = '../run/HPL',
+    sif       = '../images/hpc-benchmarks_20.10-hpl.sif', 
+    blocksize = [256])
+
+for nodes in [1, 2]:
+    for ngpus in [1, 2]: 
+        for omp in [1, 2, 4]: 
+            hpl.nodes = nodes
+            hpl.ngpus = ngpus 
+            hpl.omp   = omp 
+            
+            hpl.matrix_size() 
+            hpl.run() 
+
+# hpl.summary()
+hpl.summary(sort=1, order='>')
+```
