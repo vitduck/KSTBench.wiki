@@ -43,14 +43,14 @@ gmx.summary()
 | sif       | --sif      | undef                        |
 | prefix    | --prefix   | ./                           |
 
-* Parameters can be overridden via the built-in command-line interface.
+Parameters can be overridden via the built-in command-line interface.
 
 ### Examples 
-Load required modules (source build) 
+Required modules (source build): 
 ```
 module load gcc/8.3.0 cuda/10.1 cudampi/openmpi-3.1.5
 ```
-Load required modules (NGC) 
+Required modules (NGC): 
 ```
 module load gcc/8.3.0 cuda/10.1 cudampi/openmpi-3.1.5 singularity/3.6.4
 ```
@@ -97,8 +97,44 @@ Optional arguments:
 ```
 
 ### Test output (source build) 
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
 
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 cuda/10.1 gcc/8.3.0 cudampi/openmpi-3.1.5_hwloc singularity/3.6.4
+# Output: ../run/GROMACS/output/20210928_20:03:34/stmv-n2_g2_p40_t1.log
+
+   Node |   Ngpu |   Ntask |   Thread |   Perf(ns/day)
+--------+--------+---------+----------+----------------
+      2 |      2 |      40 |        1 |           16.5
+```
 ### Test output (NGC) 
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 cuda/10.1 gcc/8.3.0 cudampi/openmpi-3.1.5_hwloc singularity/3.6.4
+# Using NGC image
+# Output: ../run/GROMACS/output/20210928_20:07:31/stmv-n1_g2_p40_t1.log
+
+   Node |   Ngpu |   Ntask |   Thread |   Perf(ns/day)
+--------+--------+---------+----------+----------------
+      1 |      2 |      40 |        1 |           13.0
+```
 
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over: 
@@ -135,4 +171,39 @@ for nodes in [1, 2]:
 
 gmx.summary()
 ```
-* We make sure that combination of MPI tasks and OpenMP thread does not exeed host's physical cores
+* We make sure that combination of MPI tasks and OpenMP thread does not exeed the host's number of physical cores
+
+### Scan output (source build) 
+```
+# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
+# Cores:   40
+# Threads: 1
+# NUMA 0:  0-19
+# NUMA 1:  20-39
+# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
+
+# GPU 0: Tesla V100-PCIE-32GB
+# GPU 1: Tesla V100-PCIE-32GB
+
+# Environment: python/3.9.5 cuda/10.1 gcc/8.3.0 cudampi/openmpi-3.1.5_hwloc singularity/3.6.4
+...
+
+   Node |   Ngpu |   Ntask |   Thread |   Perf(ns/day)
+--------+--------+---------+----------+----------------
+      1 |      2 |       8 |        1 |            5.7
+      1 |      2 |       8 |        2 |            7.0
+      1 |      2 |       8 |        4 |            9.8
+      1 |      2 |      16 |        1 |            7.1
+      1 |      2 |      16 |        2 |           10.1
+      1 |      2 |      32 |        1 |           11.4
+      1 |      2 |      40 |        1 |           12.1
+      2 |      2 |       8 |        1 |            9.6
+      2 |      2 |       8 |        2 |           11.3
+      2 |      2 |       8 |        4 |           14.6
+      2 |      2 |      16 |        1 |           12.3
+      2 |      2 |      16 |        2 |           15.0
+      2 |      2 |      32 |        1 |           17.7
+      2 |      2 |      40 |        1 |           18.6
+```
+GROMACS has the following performance characteristic: 
+* For small number of nodes and GPUs, it is probably more beneficial to use only MPI parallelization (without ```--tune_pme```)
