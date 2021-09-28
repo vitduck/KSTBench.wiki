@@ -29,6 +29,19 @@ hpcg.run()
 hpcg.summary()
 #hpl.summary(sort=1, order='>')
 ```
+### Examples
+Load required modules: 
+```
+module load python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
+```
+Display help mesage: 
+```
+test_hpcg.py -h
+```
+Use default parameters 
+```
+test_hpcg.py 
+```
 ### Help message
 ```
 usage: test_hpcg.py -g 256 256 256 -t 60 --omp 8 --sif hpc-benchmarks_20.10-hpcg.sif
