@@ -53,8 +53,8 @@ stream.build()
 stream.run() 
 stream.summary()
 ```
-* At least *prefix* should be set via the constructor. 
 
+### Attributes
 | Attribute | Option     | Default        |
 |-----------|------------|:--------------:|
 | size      | --size     | 4000000        |
@@ -64,7 +64,7 @@ stream.summary()
 | prefix    | --prefix   | ./             |
 
 * Parameters can be overridden via the built-in command-line interface.
-* Array size should be at least 4 times the lowest level cache (default is 40000000)
+* ```size``` should be at least 4 times the lowest level cache (default is 40000000)
 
 ### Examples
 Display help message: 
