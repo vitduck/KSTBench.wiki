@@ -11,7 +11,7 @@ The format of input file:
 * 1st line: comment 
 * 2nd line: comment 
 * 3rd line: a grid of ```256x256x256``` is recommended for K40, V100 
-* 4th line: a simulation of ```3600```s is recommended for rated performance 
+* 4th line: a simulation of ```1800```s is recommended for rated performance 
 
 ## Using HPCG class 
 ### Test script 
