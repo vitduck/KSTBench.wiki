@@ -40,7 +40,7 @@ gmx.summary()
 | ngpus     | --ngpus    | ```nvidia-smi -L \| wc -l``` |
 | ntasks    | --ntasks   | ngpus                        |
 | omp       | --omp      | 4                            |
-| sif       | --sif      | Undef                        |
+| sif       | --sif      | undef                        |
 | prefix    | --prefix   | ./                           |
 
 * Parameters can be overridden via the built-in command-line interface.
