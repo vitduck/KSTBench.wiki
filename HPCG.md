@@ -28,6 +28,20 @@ hpcg = Hpcg(
 hpcg.run() 
 hpcg.summary()
 #hpl.summary(sort=1, order='>')
+
+### Attributes 
+```
+| Attribute | Option   | Default                      |
+|-----------|----------|------------------------------|
+| grid      | --grid   | 256 256 256                  |
+| time      | --time   | 60                           |
+| nodes     | --nodes  | ```$SLURM_NNODES```          |
+| ngpus     | --ngpus  | ```nvidia-smi -L \| wc -l``` |
+| ntasks    | --ntasks | ngpus                        |
+| omp       | --omp    | 4                            |
+| sif       | --sif    | Undef                        |
+| prefix    | --prefix | ./                           |
+```
 ```
 ### Examples
 Load required modules: 
