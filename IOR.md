@@ -16,6 +16,7 @@ ior.run()
 ior.summary()
 ```
 ### Attributes 
+
 | Attribute | Option     | Default             |
 |-----------|------------|---------------------|
 | transfer  | --transfer | 1M                  |
@@ -35,7 +36,7 @@ ior.summary()
 
 ### Help message 
 ```
-usage: test_ior.py -b 16m -t 1m -s 16
+usage: test_ior.py -b 16M -t 1M -s 16
 
 IOR Benchmark
 
@@ -64,7 +65,7 @@ test_ior.py
 ```
 Use command-line interface to set parameters: 
 ```
-test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
+test_ior.py -b 64M -t 4M -s 16 --nodes 2 --ntasks 16
 ```
 * 64MB block size 
 * 4MB transfer size 
@@ -72,7 +73,7 @@ test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 * 2 nodes 
 * 16 MPI tasks per client
 
-## Test output
+### Test output
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -83,7 +84,7 @@ test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 
 # Environment: python/3.9.5 gcc/8.3.0 mpi/openmpi-3.1.5
 # Cannot flush cache without root privileges!
-# Output: ../run/IOR/output/20210926_16:16:26/ior-n2-p8-t1m-b16m-s16.out
+# Output: ../run/IOR/output/20210926_16:16:26/ior-n2-p8-t1M-b16M-s16.out
 
    Node |   Ntask |   Transfer |   Block |   Segment |   Size |   Write(MB/s) |   Read(MB/s) |   Write(Ops) |   Read(Ops)
 --------+---------+------------+---------+-----------+--------+---------------+--------------+--------------+-------------
@@ -96,7 +97,7 @@ The output file name, for example *ior-n2-p8-t1M-b16M-s16* is indexed by:
 * blocksize 
 * segment count per file
 
-## Parameter scan script 
+### Parameter scan script 
 The following scrips demonstrate how to implement parameter scan over: 
 * number of nodes 
 * number of client per node 
@@ -112,8 +113,8 @@ ior = Ior(
 ior.build()
 
 for nodes in [1, 2]: 
-    for ntasks in [1, 2, 4, 8]: 
-        for block in ['4m', '16m', '64m', '256m']:
+    for ntasks in [1, 2, 4]: 
+        for block in ['16m', '64m']:
             ior.nodes  = nodes 
             ior.ntasks = ntasks
             ior.block  = block
@@ -135,30 +136,18 @@ ior.summary()
 ...
    Node |   Ntask |   Transfer |   Block |   Segment |   Size |   Write(MB/s) |   Read(MB/s) |   Write(Ops) |   Read(Ops)
 --------+---------+------------+---------+-----------+--------+---------------+--------------+--------------+-------------
-      1 |       1 |         1m |     16m |        16 |   256m |         597.7 |       4899.4 |        597.7 |      4899.4
-      1 |       1 |         1m |     64m |        16 |     1g |         844.0 |       5356.0 |        844.0 |      5356.0
-      1 |       1 |         1m |    256m |        16 |     4g |         997.7 |       5591.8 |        997.7 |      5591.8
-      1 |       2 |         1m |     16m |        16 |   512m |        1225.9 |       9268.8 |       1225.9 |      9268.8
-      1 |       2 |         1m |     64m |        16 |     2g |        1330.9 |      10083.9 |       1330.9 |     10083.9
-      1 |       2 |         1m |    256m |        16 |     8g |        1722.8 |      10449.4 |       1722.8 |     10449.4
-      1 |       4 |         1m |     16m |        16 |     1g |        1659.5 |      18029.4 |       1659.5 |     18029.4
-      1 |       4 |         1m |     64m |        16 |     4g |        2350.2 |      18199.4 |       2350.2 |     18199.4
-      1 |       4 |         1m |    256m |        16 |    16g |        3388.7 |      20224.3 |       3388.7 |     20224.3
-      1 |       8 |         1m |     16m |        16 |     2g |        4529.3 |      32979.3 |       4529.3 |     32979.3
-      1 |       8 |         1m |     64m |        16 |     8g |        5085.0 |      31859.1 |       5085.0 |     31859.1
-      1 |       8 |         1m |    256m |        16 |    32g |        5626.2 |      37670.9 |       5626.2 |     37670.9
-      2 |       1 |         1m |     16m |        16 |   512m |        1399.3 |        197.3 |       1399.3 |       197.3
-      2 |       1 |         1m |     64m |        16 |     2g |        1734.2 |        744.8 |       1734.2 |       744.8
-      2 |       1 |         1m |    256m |        16 |     8g |        2313.7 |        772.9 |       2313.7 |       772.9
-      2 |       2 |         1m |     16m |        16 |     1g |        2793.3 |       1090.0 |       2793.3 |      1090.0
-      2 |       2 |         1m |     64m |        16 |     4g |        3363.3 |       1313.4 |       3363.3 |      1313.4
-      2 |       2 |         1m |    256m |        16 |    16g |        4204.4 |       1289.1 |       4204.4 |      1289.1
-      2 |       4 |         1m |     16m |        16 |     2g |        4123.2 |       2395.9 |       4123.2 |      2395.9
-      2 |       4 |         1m |     64m |        16 |     8g |        6510.5 |       2168.5 |       6510.5 |      2168.5
-      2 |       4 |         1m |    256m |        16 |    32g |        7674.6 |       2319.1 |       7674.6 |      2319.1
-      2 |       8 |         1m |     16m |        16 |     4g |        5167.3 |       3203.3 |       5167.3 |      3203.3
-      2 |       8 |         1m |     64m |        16 |    16g |        9985.9 |       3942.5 |       9985.9 |      3942.5
-      2 |       8 |         1m |    256m |        16 |    64g |       10680.5 |       3947.4 |      10680.5 |      3947.4
+      1 |       1 |         1M |     16M |        16 |   256M |         597.7 |       4899.4 |        597.7 |      4899.4
+      1 |       1 |         1M |     64M |        16 |     1G |         844.0 |       5356.0 |        844.0 |      5356.0
+      1 |       2 |         1M |     16M |        16 |   512M |        1225.9 |       9268.8 |       1225.9 |      9268.8
+      1 |       2 |         1M |     64M |        16 |     2G |        1330.9 |      10083.9 |       1330.9 |     10083.9
+      1 |       4 |         1M |     16M |        16 |     1G |        1659.5 |      18029.4 |       1659.5 |     18029.4
+      1 |       4 |         1M |     64M |        16 |     4G |        2350.2 |      18199.4 |       2350.2 |     18199.4
+      2 |       1 |         1M |     16M |        16 |   512M |        1399.3 |        197.3 |       1399.3 |       197.3
+      2 |       1 |         1M |     64M |        16 |     2G |        1734.2 |        744.8 |       1734.2 |       744.8
+      2 |       2 |         1M |     16M |        16 |     1G |        2793.3 |       1090.0 |       2793.3 |      1090.0
+      2 |       2 |         1M |     64M |        16 |     4G |        3363.3 |       1313.4 |       3363.3 |      1313.4
+      2 |       4 |         1M |     16M |        16 |     2G |        4123.2 |       2395.9 |       4123.2 |      2395.9
+      2 |       4 |         1M |     64M |        16 |     8G |        6510.5 |       2168.5 |       6510.5 |      2168.5
 ```
 For single node test, the reading bandwidth is unusually high due to cache effect. 
 
@@ -166,7 +155,7 @@ For single node test, the reading bandwidth is unusually high due to cache effec
 ### IOR command
 IOR is configured to run with the following options:
 ``` 
-mpirun ior -t 1m -b 16m -s 16 -w -r -k -z -e -F -C 
+mpirun ior -t 1M -b 16M -s 16 -w -r -k -z -e -F -C 
 ```
 ### IOR options 
 | Option | Remarks                  |
