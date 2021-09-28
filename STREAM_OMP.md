@@ -40,7 +40,7 @@ Here the script parses the output of *lscpu* and automatically sets the maximum 
 
 ## Using *StreamOmp* class
 ### Test script
-A simple *test_stream_omp.py* can be implemented as following
+A simple ```test_stream_omp.py``` can be implemented as following
 ```python
 #!/usr/bin/env python3
 
