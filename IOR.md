@@ -15,7 +15,25 @@ ior.build()
 ior.run() 
 ior.summary()
 ```
-### Command-line interface 
+### Attributes 
+| Attribute | Option     | Default             |
+|-----------|------------|---------------------|
+| transfer  | --transfer | 1M                  |
+| block     | --block    | 16M                 |
+| segment   | --segment  | 16                  |
+| ltrsize   | --ltrsize  | 0                   |
+| ltrcount  | --ltrcount | 0                   |
+| nodes     | --nodes    | ```$SLURM_NNODES``` |
+| ntasks    | --ntasks   | 8                   |
+| prefix    | --prefix   | ./                  |
+
+* Parameters can be overridden via the built-in command-line interface.
+
+<p align="center">
+  <img src="https://i.postimg.cc/sfLYSL1m/tutorial-ior-io-pattern.png">
+</p>
+
+### Help message 
 ```
 usage: test_ior.py -b 16m -t 1m -s 16
 
@@ -33,15 +51,7 @@ Optional arguments:
       --ntasks         number of mpi tasks per node
       --prefix         bin/build/output directory
 ```
-The default parameters are: 
-* 1MB transfer size
-* 16MB block size
-* 16 segment per file 
-* 8 MPI tasks per client
 
-<p align="center">
-  <img src="https://i.postimg.cc/sfLYSL1m/tutorial-ior-io-pattern.png">
-</p>
 
 ### Examples
 Display help message: 
@@ -53,15 +63,16 @@ Use default parameters:
 test_ior.py
 ```
 Use command-line interface to set parameters: 
+```
+test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
+```
 * 64MB block size 
 * 4MB transfer size 
 * 16 segment per file
 * 2 nodes 
 * 16 MPI tasks per client
-```
-test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
-```
-## Result
+
+## Test output
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
 # Cores:   40
@@ -76,9 +87,9 @@ test_ior.py -b 64m -t 4m -s 16 --nodes 2 --ntasks 16
 
    Node |   Ntask |   Transfer |   Block |   Segment |   Size |   Write(MB/s) |   Read(MB/s) |   Write(Ops) |   Read(Ops)
 --------+---------+------------+---------+-----------+--------+---------------+--------------+--------------+-------------
-      2 |       8 |         1m |     16m |        16 |     4g |        5130.1 |       3795.1 |       5130.1 |      3795.1
+      2 |       8 |         1M |     16M |        16 |     4G |        5130.1 |       3795.1 |       5130.1 |      3795.1
 ```
-The output file name, for example *ior-n2-p8-t1m-b16m-s16* is indexed by: 
+The output file name, for example *ior-n2-p8-t1M-b16M-s16* is indexed by: 
 * number of node 
 * number of MPI tasks per node 
 * transfer size 
