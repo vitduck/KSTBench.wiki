@@ -38,6 +38,10 @@ stream.summary()
 * Supported ```mem``` values *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 
 ### Examples
+Load required modules: 
+```
+module load python/3.9.5 cuda/10.1
+```
 Display help message: 
 ```
 test_stream_cuda.py -h
