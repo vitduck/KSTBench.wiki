@@ -55,6 +55,10 @@ Optional arguments:
 
 
 ### Examples
+Load required modules: 
+```
+module load gcc/8.3.0 mpi/openmpi-3.1.5 
+```
 Display help message: 
 ```
 test_ior.py -h
