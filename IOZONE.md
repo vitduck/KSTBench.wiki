@@ -6,7 +6,7 @@ Random I/O is then performed on files that are previously created during the seq
 
 ## Using *IOZONE* class
 ### Test script
-A simple test_iozone.py can be implemented as following
+A simple ```test_iozone.py``` can be implemented as following
 ```python
 #!/usr/bin/env python3
 
