@@ -54,13 +54,14 @@ usage: test_iozone.py -s 1G -r 1M -t 8
 IOZONE Benchmark
 
 Optional arguments:
-  -h, --help                  show this help message and exit
-  -v, --version               show program's version number and exit
-  -s, --size                  file size/thread (default: 16m)
-  -r, --record                record size (default: 64k)
-  -t, --thread_per_host       number of threads/host (default: 4)
-      --prefix                bin/build/output directory
+  -h, --help         show this help message and exit
+  -v, --version      show program's version number and exit
+  -s, --size         file size/thread
+  -r, --record       record size
+  -t, --thread       number of threads/host
+      --prefix       bin/build/output directory
 ```
+
 ### Test output 
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
