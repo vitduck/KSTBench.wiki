@@ -76,13 +76,14 @@ Use default parameters:
 test_qe.py
 ```
 Use command-line interface to set parameters:
+```
+test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
+```
 * 2 nodes 
 * 2 GPUs per node 
 * 4 MPI taks per node, i.e 2 MPI tasks per GPU 
 * 4 OpenMP threads
-```
-test_qe.py --nodes 2 --ngpus 2 --ntasks 4 --omp 4
-```
+
 Use command-line interface to switch to NEB calculations: 
 ```
 test_qe.py --input ../input/QE/Si_neb.in --neb --nimage 2 
