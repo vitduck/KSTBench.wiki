@@ -1,8 +1,11 @@
 ## Introduction
-IOzone class is configured to performs N-N sequential reads and write benchmark. This means that each threads creats its own data file. For meaning result, cache effect must be eliminated by either: 
+IOzone is configured to performs N-N sequential read and write tests. This means that each threads creats its own data file.  
+
+For meaning result, cache effect must be eliminated by either:
 * Choose a aggregate file size that is at least two times the client nodes' memory 
 * Flush operating system's cache on client nodes in between each test (root privilege is required)   
-Random I/O is then performed on files that are previously created during the sequential reads and writes.
+
+Random I/O is then performed on data files that are previously created during the sequential reads and writes.
 
 ## Using *IOZONE* class
 ### Test script
@@ -64,33 +67,11 @@ Optional arguments:
 
 ### Test output 
 ```bash
-# CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
-# Cores:   40
-# Threads: 1
-# NUMA 0:  0-19
-# NUMA 1:  20-39
-# AVXs:    AVX2, AVX512F, AVX512DQ, AVX512CD, AVX512BW, AVX512VL, AVX512_VNNI
-
-# Environment: python/3.9.5
-# Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210928_13:25:48/iozone-i0-n1-t4-s64M-r1M.out
-# Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210928_13:25:48/iozone-i1-n1-t4-s64M-r1M.out
-# Cannot flush cache without root privileges!
-# Output: ../run/IOZONE/output/20210928_13:25:48/iozone-i2-n1-t4-s64M-r1M.out
-
    Node |   Thread |   Size |   Record |   Write(MB/s) |   Read(MB/s) |   R_Write(OPS) |   R_Read(OPS)
 --------+----------+--------+----------+---------------+--------------+----------------+---------------
-      1 |        4 |    64M |       1M |        2551.5 |       7300.2 |         1663.0 |        1194.9
+      2 |        4 |    64M |       1M |        4401.5 |      14668.7 |         2856.3 |        2498.2
 ```
-Output filename, for example *iozone-0-64m-1m-thr_8.out*, is indexed by: 
-* test mode (0: write, 1: read, 2: random I/O)
-* number of node 
-* number of thread 
-* file size 
-* record size    
-
-Here, the read bandwidth is unsually high as expected due to cache effect. 
+Note that the read bandwidth is unusually high due to cache effect. 
 
 ### Parameter scan script 
 The following scrips demonstrate how to implement parameter scan over 
