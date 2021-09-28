@@ -56,6 +56,27 @@ hpl.run()
 hpl.summary() 
 #hpl.summary(sort=1, order='>')
 ```
+### Attributes 
+
+| Attribute | Option      | Default                      |
+|-----------|-------------|------------------------------|
+| size      | --size      | 90% of total GPU memory      |
+| blocksize | --blocksize | 256                          |
+| pmap      | --pmap      | 0                            |
+| theshold  | --threshold | 16.0                         |
+| pfact     | --pfact     | 1                            |
+| nbmin     | --nbmin     | 4                            |
+| ndiv      | --ndiv      | 4                            |
+| rfact     | --rfact     | 1                            |
+| broadcast | --broadcast | 0                            |
+| ai        | --ai        | False                        |
+| nodes     | --nodes     | ```$SLURM_NNODES```          |
+| ngpus     | --ngpus     | ```nvidia-smi -L \| wc -l``` |
+| ntasks    | --ntasks    | ngpus                        |
+| omp       | --omp       | 4                            |
+| sif       | --sif       | Undef                        |
+| prefix    | --prefix    | ./                           |
+
 ### Examples
 Load required modules: 
 ```
