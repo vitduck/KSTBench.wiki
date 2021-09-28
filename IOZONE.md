@@ -80,25 +80,7 @@ The following scrips demonstrate how to implement parameter scan over
 * number of thread thread per client
 
 ```python
-#!/usr/bin/env python3
 
-from iozone import Iozone
-
-io = Iozone(
-    prefix = '../run/IOZONE')
-
-io.build()
-
-for size in ['16m', '64m']:
-    for record in ['64k', '256K']: 
-        for thread in [1, 2, 4]:
-            io.size   = size
-            io.record = record 
-            io.thread = thread
-
-            io.run()
-
-io.summary()
 ```
 
 ### Scan output
