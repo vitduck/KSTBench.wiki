@@ -13,7 +13,16 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 * The three CUDA-related parameters are automatically set during build phase by QE class. 
 * Caveats 
   * cuSOLVER prior to CUDA 11.x may fail to diagonalize large matrices. See the discussion in [#30](https://gitlab.com/QEF/q-e-gpu/-/issues/30)
-  * Unless *CC* is set to *nvcc*, QE crashes during startup or fail to utilize OpenMP threads. This is a known issue of the QE toolchains with  NVIDIA HPC Toolkit.
+  * Without ```CC=nvcc```, QE crashes during startup or fail to utilize OpenMP threads. This is a known issue of the QE toolchains with  NVIDIA HPC Toolkit.
+
+QE singularity image is obtained from [NGC](https://ngc.nvidia.com/catalog/containers/hpc:quantum_espresso)
+```
+docker pull nvcr.io/hpc/quantum_espresso:v6.7
+```
+* Caveats 
+  * Pascal(sm60), Volta(sm70), or Ampere (sm80) NVIDIA GPU(s)
+  * CPU supporting avx2_256 instruction set
+  * CUDA driver version r460, -or- r450(>=.36.06), -or- r440(>=.33.01), -or- r418(>=.40.04)
 
 ## Using QE class
 ### Inputs 
