@@ -126,8 +126,8 @@ Optional arguments:
 
 ### Parameter scan script
 The following scrips demonstrate how to perform parameter scan over: 
-* number of OpenMP thread 
-* thread affinity
+* Number of OpenMP thread 
+* Thread affinity
 
 ```python
 #!/usr/bin/env python3
