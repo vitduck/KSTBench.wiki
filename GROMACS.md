@@ -142,13 +142,13 @@ Optional arguments:
 --------+--------+---------+----------+----------------
       1 |      2 |      40 |        1 |           13.0
 ```
+* Note that NGC version does not support multi-node 
 
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over: 
-* number of nodes 
-* number of GPUs
-* number of MPI tasks 
-* number of OpenMP threads 
+* Number of nodes 
+* Number of MPI tasks 
+* Number of OpenMP threads 
 
 ```python
 #!/usr/bin/env python3
