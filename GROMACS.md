@@ -4,16 +4,15 @@ GROMACS (2020.2) is built from source with the following configure options:
 ```shell
 cmake ..                    \
     -DGMX_OPENMP=ON         \
-     built-in thread-MPI            \
     -DGMX_GPU=ON            \
     -DGMX_SIMD=AVX2_256     \
     -DGMX_DOUBLE=OFF        \
     -DGMX_FFT_LIBRARY=fftw3 \
     -DGMX_BUILD_OWN_FFTW=ON
 ```
-GROMACS offers two MPI implementation: 
-* Built-in thread-MPI with no multi-node support
-* Standard MPI via ```-DGMX_MPI=ON```
+* GROMACS offers two MPI implementation: 
+  * Built-in thread-MPI with no multi-node support
+  * Standard MPI via ```-DGMX_MPI=ON```
 
 ## Using GROMACS class 
 ### Test script 
@@ -33,7 +32,7 @@ gmx.run()
 gmx.summary()
 ```
 
-### Parameters of constructor
+### Parameterized constructor
 
 | Attribute | Option     | Default                      |
 |-----------|------------|------------------------------|
@@ -47,7 +46,7 @@ gmx.summary()
 | sif       | --sif      | undef                        |
 | prefix    | --prefix   | ./                           |
 
-* Parameters can also be overridden via the built-in command-line interface.
+* Parameters can be overridden via the built-in command-line interface.
 
 ### Prerequisites
 Load required modules (source build): 
@@ -82,6 +81,7 @@ Use GROMACS singularity image from NGC:
 ```
 test_gromacs.py --sif ../images/GROMACS/gromacs-2020_2.sif*
 ```
+
 ### Help message 
 ```
 usage: test_gromacs.py -i stmv.tpr --sif gromacs-2020_2.sif
@@ -121,6 +121,7 @@ Optional arguments:
 --------+--------+---------+----------+----------------
       2 |      2 |      40 |        1 |           16.5
 ```
+
 ### Test output (NGC) 
 ```
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
