@@ -15,7 +15,7 @@ ior.build()
 ior.run() 
 ior.summary()
 ```
-### Attributes 
+### Constructor
 
 | Attribute | Option     | Default             |
 |-----------|------------|---------------------|
@@ -94,17 +94,11 @@ test_ior.py -b 64M -t 4M -s 16 --nodes 2 --ntasks 16
 --------+---------+------------+---------+-----------+--------+---------------+--------------+--------------+-------------
       2 |       8 |         1M |     16M |        16 |     4G |        5130.1 |       3795.1 |       5130.1 |      3795.1
 ```
-The output file name, for example *ior-n2-p8-t1M-b16M-s16* is indexed by: 
-* number of node 
-* number of MPI tasks per node  
-* transfer size 
-* block size 
-* segment count per file
 
 ### Parameter scan script 
 The following scrips demonstrate how to implement parameter scan over: 
 * number of nodes 
-* number of client per node 
+* number of MPI tasks per node 
 * block size 
 ```python
 #!/usr/bin/env python3
