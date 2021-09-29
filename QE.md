@@ -197,6 +197,7 @@ We skips the case in which number of tasks is less than number of GPUs per node.
 # GPU 1: Tesla V100-PCIE-32GB
 
 # Environment: python/3.9.5 nvidia_hpc_sdk/21.5
+
 ...
    Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
 --------+--------+---------+----------+---------+----------+-----------
@@ -220,5 +221,5 @@ We skips the case in which number of tasks is less than number of GPUs per node.
       1 |      2 |       2 |        4 |       1 |        1 |     366.6
 ```
 QE-GPU has the following performance characteristics:
-* Best performance is obtained when assigning one MPI process per GPU. 
-* Performance gain from OpenMP threading is rather minimal.   
+* Best performance is obtained by keeping the ```Ntask/Ngpu``` ratio minimal. 
+* OpenMP threading offer marginal performance gain (<5%) 
