@@ -34,10 +34,10 @@ file                 device out (6=stdout,7=stderr,file)
 1                    qquilibration (0=no,1=yes)
 8                    memory alignment in double (> 0)
 ```
-This input file is automatically generated for 4 Tesla V100s 
-* Matrix size of 120000 corresponds to 90% total memory 
+The above input file is automatically generated for 4 Tesla V100s:
+* Matrix size of 120000 corresponds to 90% total GPU memory 
 * Block size of 256 is a good starting point 
-* MPI grids includes (1x4) and (2x2). Uniform grid offers better performance 
+* There are two possible choices for MPI grids, i.e. (1x4) and (2x2). In general isotropic grid offers better performance 
 * For very large number of GPUS, tunnig BCAST may be beneficial
 
 ## Using HPL class
@@ -56,8 +56,8 @@ hpl.run()
 hpl.summary() 
 #hpl.summary(sort=1, order='>')
 ```
-### Attributes 
 
+### Parameterized constructor
 | Attribute | Option      | Default                      |
 |-----------|-------------|------------------------------|
 | size      | --size      | 90% of total GPU memory      |
@@ -79,11 +79,13 @@ hpl.summary()
 
 * Parameters can be overridden via the built-in command-line interface.
 
-### Examples
+### Prerequisites
 Load required modules: 
 ```
 module load python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
 ```
+
+### Examples
 Display help mesage: 
 ```
 test_hpl.py -h
@@ -181,11 +183,11 @@ Note that the (1x4) grid does not converged (FAILED)
 The following scrips demonstrate how to perform parameter scan over: 
 * Number of nodes 
 * Number of OpenMP threads
-* Block size of 64, 128 and 256
+* Block size of 64, 128 and 256 via constructor
 
 The ```matrix_size()``` method automatically sets matrix size to 90% of total memory. 
-* 2 x V100: size =  800000 
-* 4 x V100: size = 1200000
+* For 2 x V100: size =  800000 
+* For 4 x V100: size = 1200000
 
 ```python
 #!/usr/bin/env python3
@@ -252,3 +254,4 @@ hpl.summary()
       2 |      2 |        4 | WR00C4C4 | 120000 |  128 |   2 |   2 |   PASSED |      51.6 |           22.3
       2 |      2 |        4 | WR00C4C4 | 120000 |  256 |   2 |   2 |   PASSED |      50.2 |           22.9
 ```
+For (2x2) grid, the performance is 22.9 TFlops which translates to 82% efficiency of Tesla V100.
