@@ -57,7 +57,6 @@ qe.summary()
 
 * Parameters can be overridden via the built-in command-line interface.
 
-
 ### Examples 
 Load required modules (source build):
 ```
@@ -153,7 +152,6 @@ Optional arguments:
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        1 |       1 |        1 |     172.2
 ```
-QE NGC image does not work with NVIDIA HPC (21.5). Source built OpenMPI is used here instead. 
 
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over
