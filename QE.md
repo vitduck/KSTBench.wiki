@@ -70,7 +70,7 @@ Load required modules (NGC):
 module load python/3.9.5 pgi/19.1 mpi/openmpi-3.1.5 singularity/3.6.4
 ```
 
-### Examples 
+### Usage
 Display help message:
 ```
 test_qe.py -h
