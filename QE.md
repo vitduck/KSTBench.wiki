@@ -160,9 +160,9 @@ Optional arguments:
 
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over:
-* number of nodes 
-* number of MPI tasks per node 
-* number of OpenMP threads  
+* Number of nodes 
+* Number of MPI tasks per node 
+* Number of OpenMP threads  
 
 Looping over ```npool``` and ```nimage``` are possible depending on input files.
 
