@@ -232,3 +232,8 @@ gmx.summary()
 ```
 GROMACS has the following performance characteristic: 
 * For small number of nodes and GPUs, it is probably more beneficial to use only MPI parallelization. 
+
+## Performance tuning
+<p align="center">
+  <img src="https://i.postimg.cc/x1krj3jb/PME.png">
+</p>
