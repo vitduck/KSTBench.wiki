@@ -238,7 +238,11 @@ GROMACS has the following performance characteristic:
   <img src="https://i.postimg.cc/x1krj3jb/PME.png">
 </p>
 
-The above result was obtained with 2 Testla V100s. For PME tuning, the relavent section of output is 
+The above result was obtained with 2 Testla V100s. 
+```
+test_gromacs.py --nodes 1 --tune_pme 
+```
+The PME relavent section of output is 
 ```
 DD  step 99 load imb.: force  1.5%
 step  600: timed with pme grid 160 160 160, coulomb cutoff 1.200: 2673.8 M-cycles
