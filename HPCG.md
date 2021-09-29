@@ -7,11 +7,11 @@ KISTI
 256 256 256
 60
 ```
-The format of input file: 
-* 1st line: comment 
-* 2nd line: comment 
-* 3rd line: a grid of ```256x256x256``` is recommended for K40, V100 
-* 4th line: a simulation of ```1800```s is recommended for rated performance 
+The format of input file is as following: 
+* 1st line: comment (not used)
+* 2nd line: comment (not used) 
+* 3rd line: grid size. ```256x256x256``` is recommended for K40, V100 
+* 4th line: run time in sec. ```1800``` is recommended for rated performance 
 
 ## Using HPCG class 
 ### Test script 
@@ -30,7 +30,7 @@ hpcg.summary()
 #hpl.summary(sort=1, order='>')
 ```
 
-### Attributes 
+### Parameterized constructor
 
 | Attribute | Option   | Default                       |
 |-----------|----------|-------------------------------|
@@ -45,11 +45,13 @@ hpcg.summary()
 
 * Parameters can be overridden via the built-in command-line interface.
 
-### Examples
+### Prerequisites
 Load required modules: 
 ```
 module load python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
 ```
+
+### Examples
 Display help mesage: 
 ```
 test_hpcg.py -h
@@ -112,10 +114,9 @@ Final: total performance including initialization overhead
 
 ### Scan script
 The following scrips demonstrate how to perform parameter scan over:
-* number of nodes 
-* grid size
-* number of GPUs per node 
-* number of OpenMP threads 
+* Number of nodes 
+* Number of OpenMP threads 
+* Grid size of 64, 128 and 256
 
 ```python
 #!/usr/bin/env python3
@@ -135,7 +136,7 @@ for nodes in [1, 2]:
 
             hpcg.run()
 
-# hpcg.summary()
+hpcg.summary()
 ```
 ### Scan output 
 ```bash
