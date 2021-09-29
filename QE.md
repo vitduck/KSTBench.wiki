@@ -132,13 +132,6 @@ Optional arguments:
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        1 |       1 |        1 |     217.1
 ```
-Output file name, for example *Si_512-n2_g2_p2_t1_k1_i1.out* is indexed by: 
-* number of nodes 
-* number of GPUs per nodes 
-* number of MPI tasks per node 
-* number of OpenMP threads 
-* npool 
-* nimage 
 
 ### Test output (NGC image)
 ```bash
