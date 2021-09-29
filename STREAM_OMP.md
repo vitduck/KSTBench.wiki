@@ -54,7 +54,8 @@ stream.run()
 stream.summary()
 ```
 
-### Attributes
+### Parameterized 
+
 | Attribute | Option     | Default        |
 |-----------|------------|:---------------|
 | size      | --size     | 4000000        |
@@ -66,11 +67,13 @@ stream.summary()
 * Parameters can be overridden via the built-in command-line interface.
 * ```size``` should be at least 4 times the lowest level cache (default is 40000000)
 
-### Examples
+### Prerequisites
 Load required modules: 
 ```
 module load python/3.9.5 intel/18.0.2
 ```
+
+### Usage
 Display help message: 
 ```
 test_stream_omp.py -h
