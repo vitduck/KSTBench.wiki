@@ -24,7 +24,8 @@ stream.build()
 stream.run()
 stream.summary()
 ```
-### Attributes
+### Parameterized constructor
+
 | Attribute | Option     | Default        |
 |-----------|------------|:---------------|
 | arch      | --arch     | sm_70          |
@@ -37,11 +38,13 @@ stream.summary()
 * ```size``` should be in power of 2, for example 2**25
 * Supported ```mem``` values *DEFAULT*, *MANAGED*, and *PAGEFAULT*
 
-### Examples
+### Prequisites
 Load required modules: 
 ```
 module load python/3.9.5 cuda/10.1
 ```
+
+### Usage
 Display help message: 
 ```
 test_stream_cuda.py -h
