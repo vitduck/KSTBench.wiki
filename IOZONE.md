@@ -1,7 +1,6 @@
 ## Introduction
-[IOzone](https://www.iozone.org/) is configured to performs N-N sequential read and write tests. Each threads writes its own data file for subsequent read test.   
-
-For meaning result, cache effect should be minimized by either: 
+[IOzone](https://www.iozone.org/) is configured to performs N-N sequential read and write tests.   
+Each threads writes its own data file for subsequent read test. Cache effect should be minimized by either: 
 * Choose a aggregate file size that is at least two times the client nodes' memory 
 * Sync and flush operating system's cache on client node in between each test (root privilege is required)   
 
