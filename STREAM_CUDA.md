@@ -54,7 +54,7 @@ Use command-line interface to set parameters:
 ```
 test_stream_cuda.py -a sm_35 -n 200
 ```
-* Tesla K40 (sm_35)
+* Build for Tesla K40 (sm_35)
 * Run each kernel 200 times intead of 100 times (default)
 
 ### Help message
