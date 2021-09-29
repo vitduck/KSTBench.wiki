@@ -1,11 +1,9 @@
 ## Introduction
-IOzone is configured to performs N-N sequential read and write tests. This means that each threads creats its own data file.  
+[IOzone](https://www.iozone.org/) is configured to performs N-N sequential read and write tests. Each threads writes its own data file for subsequent read test.   
 
-For meaning result, cache effect must be eliminated by either:
+For meaning result, cache effect should be minimized by either: 
 * Choose a aggregate file size that is at least two times the client nodes' memory 
-* Flush operating system's cache on client nodes in between each test (root privilege is required)   
-
-Random I/O is then performed on data files that are previously created during the sequential reads and writes.
+* Sync and flush operating system's cache on client node in between each test (root privilege is required)   
 
 ## Using *IOZONE* class
 ### Test script
@@ -23,7 +21,8 @@ iozone.run()
 iozone.summary()
 ```
 
-### Attributes 
+### Parameterized constructor
+
 | Attribute       | Option            | Default                  |
 |-----------------|------------------ |--------------------------|
 | size            | --size            | 64 MB                    |
@@ -33,7 +32,7 @@ iozone.summary()
 
 * Parameters can be overridden via the built-in command-line interface.
 
-### Examples
+### Usage
 Display help message: 
 ```
 test_iozone.py -h 
@@ -75,9 +74,9 @@ Note that the read bandwidth is unusually high due to cache effect.
 
 ### Parameter scan script 
 The following scrips demonstrate how to implement parameter scan over:  
-* nuber of nodes
-* record size 
-* number of thread thread per node
+* Number of nodes
+* Record size 
+* Number of thread thread per node
 
 ```python
 #!/usr/bin/env python3
