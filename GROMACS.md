@@ -237,3 +237,21 @@ GROMACS has the following performance characteristic:
 <p align="center">
   <img src="https://i.postimg.cc/x1krj3jb/PME.png">
 </p>
+
+The above result was obtained with 2 Testla V100s. For PME tuning, the relavent section of output is 
+```
+DD  step 99 load imb.: force  1.5%
+step  600: timed with pme grid 160 160 160, coulomb cutoff 1.200: 2673.8 M-cycles
+step  800: timed with pme grid 128 128 128, coulomb cutoff 1.355: 2659.8 M-cycles
+step 1000: timed with pme grid 112 112 112, coulomb cutoff 1.549: 3119.8 M-cycles
+step 1200: timed with pme grid 120 120 120, coulomb cutoff 1.446: 2817.1 M-cycles
+step 1400: timed with pme grid 128 128 128, coulomb cutoff 1.355: 2625.3 M-cycles
+step 1600: timed with pme grid 144 144 144, coulomb cutoff 1.205: 2363.2 M-cycles
+              optimal pme grid 144 144 144, coulomb cutoff 1.205
+
+NOTE: DLB can now turn on, when beneficial
+
+step 2000: resetting all time and cycle counters
+```
+By shifting a portion of PME workload to GPU, a perfomance gain of 20% can be archived. 
+* Half way through the simulation, i.e ```step 2000```, the timing must be reset after finding an optimal PME grid
