@@ -10,11 +10,12 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
    CC=nvcc  
 ```
 * ScaLapack only serves as fallback for cuSOLVER which is now the de-facto solver for QE since v6.7
-* The three CUDA-related parameters are automatically figured out during build phase by QE class. 
+  * cuSOLVER prior to CUDA 11.x may fail to diagonalize large matrices. 
+  * See the discussion in [#30](https://gitlab.com/QEF/q-e-gpu/-/issues/30)
+* The three CUDA-related parameters are automatically set during build phase by QE class. 
 * Unless *CC* is set to *nvcc*, QE crashes during startup at worst or fail to utilize OpenMP thread at best.  
   * This is a known issue of the QE toolchains with the introduction of NVIDIA HPC Toolkit.
-  * cuSOLVER prior to CUDA 11.x may fail to diagonalize large matrices. 
-* Both *pw.x* and *neb.x* binaries are built.
+* Both standard ```pw.x``` and NEB-driver ```neb.x``` binaries are built.
 
 ## Using QE class
 ### Inputs 
@@ -24,9 +25,10 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 | Si_512.in     | PBE | 40      | 160     | -        | -      | 1       | -    | -    | -    | -                |
 | Si_64.in      | HSE | 30      | 120     | 120      | -      | 4       | 1    | 1    | 1    | -npool           |
 | Si_neb.in     | NEB | 40      | 160     | -        | 16     | 4       | -    | -    | -    | -npool, -nimage  |
+* ```Si_512.in``` case will fail if using CUDA SDK 10.1 (see above)
 
-### Test scritp
-A simple *test_qe.py* can be implemented as following
+### Test script
+A simple ```test_qe.py``` can be implemented as following:
 ```python
 #!/usr/bin/env python3
 
@@ -154,10 +156,13 @@ Optional arguments:
 ```
 
 ### Scan script 
-The following scrips demonstrate how to perform parameter scan over
+The following scrips demonstrate how to perform parameter scan over:
 * number of nodes 
 * number of MPI tasks per node 
-* number of OpenMP threads
+* number of OpenMP threads  
+
+Looping over ```npool``` and ```nimage``` are possible depending on input files.
+
 ```python
 #!/usr/bin/env python3
 
@@ -181,8 +186,7 @@ for nodes in [1, 2]:
 #  qe.summary()
 qe.summary(sort=1, order='<')
 ```
-We skips the case in which number of tasks is less than number of GPUs per node. 
-* The ```summary()``` method can accept additional parameters to sort the timing from fastest to slowest. 
+* The ```summary()``` method accept two additional parameters-*sort* and *order*-to sort the timing from fastest to slowest. 
 
 ### Scan output (source build)
 ```bash
@@ -197,8 +201,8 @@ We skips the case in which number of tasks is less than number of GPUs per node.
 # GPU 1: Tesla V100-PCIE-32GB
 
 # Environment: python/3.9.5 nvidia_hpc_sdk/21.5
-
 ...
+
    Node |   Ngpu |   Ntask |   Thread |   Npool |   Nimage |   Time(s)
 --------+--------+---------+----------+---------+----------+-----------
       2 |      2 |       2 |        4 |       1 |        1 |     176.6
