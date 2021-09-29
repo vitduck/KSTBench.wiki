@@ -17,7 +17,7 @@ QE is built from source using NVIDIA HPC toolkit (21.5) with the following confi
 
 QE singularity image is obtained from [NGC](https://ngc.nvidia.com/catalog/containers/hpc:quantum_espresso)
 ```
-docker pull nvcr.io/hpc/quantum_espresso:v6.7
+singularity build QE-6.7.sif docker://nvcr.io/hpc/quantum_espresso:v6.7
 ```
 * Caveats 
   * Pascal(sm60), Volta(sm70), or Ampere (sm80) NVIDIA GPU(s)
