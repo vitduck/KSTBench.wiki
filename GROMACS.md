@@ -16,7 +16,7 @@ cmake ..                    \
 
 GROMACS singularity image is obtained from [NGC](https://ngc.nvidia.com/catalog/containers/hpc:gromacs): 
 ```
-docker pull nvcr.io/hpc/gromacs:2020.2 
+singularity build gromacs-2020_2.sif docker://nvcr.io/hpc/gromacs:2020.2
 ```
 * Caveats
   * Pascal(sm60), Volta(sm70), or Ampere (sm80) NVIDIA GPU(s)
