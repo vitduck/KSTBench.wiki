@@ -14,6 +14,13 @@ cmake ..                    \
   * Built-in thread-MPI with no multi-node support
   * Standard MPI via ```-DGMX_MPI=ON```
 
+GROMACS singularity image is obtained from [NGC](https://ngc.nvidia.com/catalog/containers/hpc:gromacs): 
+```
+docker pull nvcr.io/hpc/gromacs:2020.2 
+```
+* The image is built with thread-MPI only for experimental support of GPUDirect features. 
+* [Creating Faster Molecular Dynamics Simulations with GROMACS 2020](https://developer.nvidia.com/blog/creating-faster-molecular-dynamics-simulations-with-gromacs-2020/) 
+
 ## Using GROMACS class 
 ### Input 
 <p align="center">
