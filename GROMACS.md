@@ -4,16 +4,20 @@ GROMACS (2020.2) is built from source with the following configure options:
 ```shell
 cmake ..                    \
     -DGMX_OPENMP=ON         \
-    -DGMX_MPI=ON            \
+     built-in thread-MPI            \
     -DGMX_GPU=ON            \
     -DGMX_SIMD=AVX2_256     \
     -DGMX_DOUBLE=OFF        \
     -DGMX_FFT_LIBRARY=fftw3 \
     -DGMX_BUILD_OWN_FFTW=ON
 ```
+GROMACS offers two MPI implementation: 
+* Built-in thread-MPI with no multi-node support
+* Standard MPI via ```-DGMX_MPI=ON```
+
 ## Using GROMACS class 
 ### Test script 
-A simple ```test_qe.py``` can be implemented as following
+A simple ```test_gromacs.py``` can be implemented as following
 ```python
 #!/usr/bin/env python3
 
@@ -29,7 +33,7 @@ gmx.run()
 gmx.summary()
 ```
 
-### Attributes
+### Parameters of constructor
 
 | Attribute | Option     | Default                      |
 |-----------|------------|------------------------------|
@@ -43,17 +47,19 @@ gmx.summary()
 | sif       | --sif      | undef                        |
 | prefix    | --prefix   | ./                           |
 
-Parameters can be overridden via the built-in command-line interface.
+* Parameters can also be overridden via the built-in command-line interface.
 
-### Examples 
-Required modules (source build): 
+### Prerequisites
+Load required modules (source build): 
 ```
 module load gcc/8.3.0 cuda/10.1 cudampi/openmpi-3.1.5
 ```
-Required modules (NGC): 
+Load required modules (NGC): 
 ```
 module load gcc/8.3.0 cuda/10.1 cudampi/openmpi-3.1.5 singularity/3.6.4
 ```
+
+### Usage
 Display help message:
 ```
 test_groamacs.py -h 
@@ -149,25 +155,23 @@ The following scrips demonstrate how to perform parameter scan over:
 from gromacs import Gromacs
 
 gmx = Gromacs(
-    prefix = '../run/GROMACS', 
-    input  = '../input/GROMACS/stmv.tpr', 
-    nsteps = 4000) 
+    prefix = '../run/GROMACS',
+    input  = '../input/GROMACS/stmv.tpr',
+    nsteps = 4000)
 
 gmx.build()
 
-for nodes in [1, 2]: 
-    for ngpus in [1, 2]:
-        for ntasks in [8, 16, 32, 40]:
-            omp = 1 
-            while omp <= int(40/ntasks): 
-                gmx.nodes  = nodes
-                gmx.ngpus  = ngpus
-                gmx.ntasks = ntasks
-                gmx.omp    = omp 
-            
-                gmx.run()
+for nodes in [1, 2]:
+    for ntasks in [8, 16, 32, 40]:
+        omp = 1
+        while omp <= int(40/ntasks):
+            gmx.nodes  = nodes
+            gmx.ntasks = ntasks
+            gmx.omp    = omp
 
-                omp *= 2 
+            gmx.run()
+
+            omp *= 2
 
 gmx.summary()
 ```
@@ -206,4 +210,4 @@ gmx.summary()
       2 |      2 |      40 |        1 |           18.6
 ```
 GROMACS has the following performance characteristic: 
-* For small number of nodes and GPUs, it is probably more beneficial to use only MPI parallelization (without ```--tune_pme```)
+* For small number of nodes and GPUs, it is probably more beneficial to use only MPI parallelization. 
