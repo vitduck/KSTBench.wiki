@@ -85,7 +85,7 @@ Load required modules:
 module load python/3.9.5 gcc/8.3.0 cuda/10.1 cudampi/openmpi-test_2 singularity/3.6.4
 ```
 
-### Examples
+### Usage
 Display help mesage: 
 ```
 test_hpl.py -h
