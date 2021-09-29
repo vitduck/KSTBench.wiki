@@ -1,4 +1,12 @@
 ## Introduction
+HPCG is standard HPC benchmark that perform multigrid preconditioned conjugate gardient (CG) in double precision floating points (FP64).  
+The CUDA ports of HPCG are optimized by NVIDIA and bundled within [HPC-Benchmarks](https://ngc.nvidia.com/catalog/containers/nvidia:hpc-benchmarks) 
+```
+singularity pull --docker-login hpc-benchmarks:20.10-hpcg.sif docker://nvcr.io/nvidia/hpc-benchmarks:20.10-hpcg
+```
+* Caveats 
+  * Ampere (sm80) GPUs. Optimization for other GPUs are not guaranteed  
+  * CUDA driver version >= 450.36
 
 ## Iput file
 ``` 
