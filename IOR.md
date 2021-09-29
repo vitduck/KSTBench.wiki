@@ -53,8 +53,7 @@ Optional arguments:
       --prefix         bin/build/output directory
 ```
 
-
-### Examples
+### Usage
 Load required modules: 
 ```
 module load gcc/8.3.0 mpi/openmpi-3.1.5 
