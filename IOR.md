@@ -1,6 +1,6 @@
 ## Introduction
 [IOR](https://github.com/hpc/ior) is configured to perform N-to-N read and write test on a parallel storage system.  
-It supports various I/O backends and use OpenMPI for synchrononization.
+The script use the POSIX I/O backends and use OpenMPI 3 for synchrononization.
 
 ## Using *IOR* class
 ### Test script
@@ -17,7 +17,7 @@ ior.build()
 ior.run() 
 ior.summary()
 ```
-### Constructor
+### Parameterized constructor
 
 | Attribute | Option     | Default             |
 |-----------|------------|---------------------|
@@ -35,6 +35,31 @@ ior.summary()
 <p align="center">
   <img src="https://i.postimg.cc/sfLYSL1m/tutorial-ior-io-pattern.png">
 </p>
+
+### Prerequisites
+Load required modules: 
+```
+module load gcc/8.3.0 mpi/openmpi-3.1.5 
+```
+
+### Usage
+Display help message: 
+```
+test_ior.py -h
+```
+Use default parameters:
+```
+test_ior.py
+```
+Use command-line interface to set parameters: 
+```
+test_ior.py -b 64M -t 4M -s 16 --nodes 2 --ntasks 16
+```
+* 64MB block size 
+* 4MB transfer size 
+* 16 segment per file
+* 2 nodes 
+* 16 MPI tasks per client
 
 ### Help message 
 ```
@@ -54,30 +79,6 @@ Optional arguments:
       --ntasks         number of mpi tasks per node
       --prefix         bin/build/output directory
 ```
-
-### Usage
-Load required modules: 
-```
-module load gcc/8.3.0 mpi/openmpi-3.1.5 
-```
-Display help message: 
-```
-test_ior.py -h
-```
-Use default parameters:
-```
-test_ior.py
-```
-Use command-line interface to set parameters: 
-```
-test_ior.py -b 64M -t 4M -s 16 --nodes 2 --ntasks 16
-```
-* 64MB block size 
-* 4MB transfer size 
-* 16 segment per file
-* 2 nodes 
-* 16 MPI tasks per client
-
 ### Test output
 ```bash
 # CPU:     Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz
