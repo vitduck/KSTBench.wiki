@@ -54,7 +54,7 @@ stream.run()
 stream.summary()
 ```
 
-### Parameterized 
+### Parameterized constructor
 
 | Attribute | Option     | Default        |
 |-----------|------------|:---------------|
