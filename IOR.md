@@ -1,4 +1,5 @@
 ## Introduction
+[IOR](https://github.com/hpc/ior) is configured to perform N-to-N read and write test on a parallel storage system. It supports various I/O backends and use OpenMPI for synchrononization.
 
 ## Using *IOR* class
 ### Test script
