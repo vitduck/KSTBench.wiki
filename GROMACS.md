@@ -18,8 +18,12 @@ GROMACS singularity image is obtained from [NGC](https://ngc.nvidia.com/catalog/
 ```
 docker pull nvcr.io/hpc/gromacs:2020.2 
 ```
-* The image is built with thread-MPI only for experimental support of GPUDirect features. 
-* [Creating Faster Molecular Dynamics Simulations with GROMACS 2020](https://developer.nvidia.com/blog/creating-faster-molecular-dynamics-simulations-with-gromacs-2020/) 
+* Caveats
+  * Pascal(sm60), Volta(sm70), or Ampere (sm80) NVIDIA GPU(s)
+  * CPU supporting avx2_256 instruction set
+  * CUDA driver version >= r450, -or- r418, -or- r440
+  * Thread-MPI support only for experimental GPUDirect features. 
+  * [Creating Faster Molecular Dynamics Simulations with GROMACS 2020](https://developer.nvidia.com/blog/creating-faster-molecular-dynamics-simulations-with-gromacs-2020/) 
 
 ## Using GROMACS class 
 ### Input 
@@ -27,7 +31,7 @@ docker pull nvcr.io/hpc/gromacs:2020.2
   <img src="https://i.postimg.cc/9Mf76Kb9/stmv.png">
 </p>
 
-The ```stmv.tpr``` input of aproximately 1 million atoms severs as a standard benchmark for CUDA ports of GROMACS. 
+The ```stmv.tpr``` input of aproximately 1 million atoms severs as a standard benchmark for CUDA port of GROMACS. 
 * [Bringing GROMACS Up to Speed on Modern Multi-GPU Systems](https://developer.nvidia.com/gtc/2019/video/s9270)
 * [Heterogeneous parallelization and acceleration of molecular dynamics simulations in GROMACS](https://aip.scitation.org/doi/10.1063/5.0018516)
 
