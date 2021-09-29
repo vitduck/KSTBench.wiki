@@ -42,8 +42,9 @@ qe.build()
 qe.run()
 qe.summary()
 ```
-### Attributes 
 
+### Parameterized constructor
+ 
 | Attribute | Option   | Default                      |
 |-----------|----------|------------------------------|
 | input     | --input  | 'Ausurf_112.in'              |
@@ -59,7 +60,7 @@ qe.summary()
 
 * Parameters can be overridden via the built-in command-line interface.
 
-### Examples 
+### Prerequisites
 Load required modules (source build):
 ```
 module load python/3.9.5 nvidia_hpc_sdk/21.5
@@ -68,6 +69,8 @@ Load required modules (NGC):
 ```
 module load python/3.9.5 pgi/19.1 mpi/openmpi-3.1.5 singularity/3.6.4
 ```
+
+### Examples 
 Display help message:
 ```
 test_qe.py -h
