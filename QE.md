@@ -156,7 +156,6 @@ Optional arguments:
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over
 * number of nodes 
-* number of GPU per node 
 * number of MPI tasks per node 
 * number of OpenMP threads
 ```python
