@@ -15,6 +15,15 @@ cmake ..                    \
   * Standard MPI via ```-DGMX_MPI=ON```
 
 ## Using GROMACS class 
+### Input 
+<p align="center">
+  <img src="https://i.postimg.cc/9Mf76Kb9/stmv.png">
+</p>
+
+The ```stmv.tpr``` input of aproximately 1 million atoms severs as a standard benchmark for CUDA ports of GROMACS. 
+* [Bringing GROMACS Up to Speed on Modern Multi-GPU Systems](https://developer.nvidia.com/gtc/2019/video/s9270)
+* [Heterogeneous parallelization and acceleration of molecular dynamics simulations in GROMACS](https://aip.scitation.org/doi/10.1063/5.0018516)
+
 ### Test script 
 A simple ```test_gromacs.py``` can be implemented as following
 ```python
