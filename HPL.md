@@ -1,6 +1,6 @@
 ## Introduction
 HPL is a standard HPC benchmark that aims to find solution of dense linear system in double precision floating points (FP64).  
-HPL-AI is mixed-precision implementation of HPL, reflecting an growing interest in evaluation of ML/AI workload on HPC systems.  
+HPL-AI is mixed-precision implementation of HPL, addressing the performance of ML/AI workload on HPC systems.   
 The CUDA ports of HPL/HPL-AI are optimized by NVIDIA and bundled within [HPC-Benchmarks](https://ngc.nvidia.com/catalog/containers/nvidia:hpc-benchmarks) 
 ```
 singularity pull --docker-login hpc-benchmarks:21.4-hpl.sif docker://nvcr.io/nvidia/hpc-benchmarks:21.4-hpl
