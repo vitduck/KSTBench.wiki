@@ -162,7 +162,7 @@ Optional arguments:
 --------+--------+---------+----------+----------------
       1 |      2 |      40 |        1 |           13.0
 ```
-* Note that NGC version does not support multi-node 
+* Note that NGC version does not offer multi-node support. Thus, the script forces ```--nodes=1```. 
 
 ### Scan script 
 The following scrips demonstrate how to perform parameter scan over: 
