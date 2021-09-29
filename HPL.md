@@ -185,7 +185,7 @@ The following scrips demonstrate how to perform parameter scan over:
 * Number of OpenMP threads
 * Block size of 64, 128 and 256 via constructor
 
-The ```matrix_size()``` method automatically sets matrix size to 90% of total memory. 
+The ```matrix_size()``` method automatically sets matrix size to 90% of total GPU memory. 
 * For 2 x V100: size =  800000 
 * For 4 x V100: size = 1200000
 
