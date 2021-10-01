@@ -2,7 +2,7 @@
 2. [STREAM_CUDA](https://github.com/vitduck/KSTBench/wiki/STREAM_CUDA)
 3. [IOZONE](https://github.com/vitduck/KSTBench/wiki/IOZONE)
 4. [IOR](https://github.com/vitduck/KSTBench/wiki/IOR)
-5. [QE](https://github.com/vitduck/KSTBench/wiki/QE)
+5. [Quantum Espresso (QE)](https://github.com/vitduck/KSTBench/wiki/QE)
 6. [GROMACS](https://github.com/vitduck/KSTBench/wiki/GROMACS)
 7. [HPL](https://github.com/vitduck/KSTBench/wiki/HPL)
 8. [HPCG](https://github.com/vitduck/KSTBench/wiki/HPCG)
